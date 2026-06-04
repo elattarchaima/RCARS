@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
-import CinematicGallery from './components/ui/CinematicGallery';
+import FeaturedVehicles from './components/ui/FeaturedVehicles';
+import EarnSection from './components/ui/EarnSection';
+import ReviewsSection from './components/ui/ReviewsSection';
+import FooterSection from './components/ui/FooterSection';
+
 
 function App() {
   const [textReveal, setTextReveal] = useState(false);
@@ -31,10 +35,10 @@ function App() {
           </div>
           <ul className="nav-links">
             <li><a href="#" className="active">Home</a></li>
-            <li><a href="#">Category</a></li>
-            <li><a href="#">Trending</a></li>
-            <li><a href="#">Why choose us</a></li>
-            <li><a href="#">Reviews</a></li>
+            <li><a href="#">Browse Cars</a></li>
+            <li><a href="#">Earn With Us</a></li>
+            <li><a href="#why-choose-us">Why choose us</a></li>
+            <li><a href="#reviews">Reviews</a></li>
           </ul>
           <div className="nav-action">
             <button className="book-now-btn">Book Now</button>
@@ -85,7 +89,7 @@ function App() {
         </section>
 
         {/* SECTION 2: Fleet Stats */}
-        <section className="catalog-section-demo">
+        <section className="catalog-section-demo" id="why-choose-us">
           <div className="container py-5 text-center text-white">
             <span className="text-uppercase tracking-wider text-muted small-title">
               Experience Excellence
@@ -116,8 +120,10 @@ function App() {
           </div>
         </section>
 
-        {/* SECTION 3: Cinematic Scroll-Zoom Gallery ← THIS WAS MISSING */}
-        <CinematicGallery />
+        <FeaturedVehicles />
+        <EarnSection />
+        <ReviewsSection id="reviews" />
+        <FooterSection />
 
       </div>
     </div>
