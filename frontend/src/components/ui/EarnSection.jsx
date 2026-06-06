@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-export default function EarnSection() {
+export default function EarnSection({ onNavigateCars }) {
     const sectionRef = useRef(null);
 
     useEffect(() => {
@@ -26,7 +26,7 @@ export default function EarnSection() {
                         Monetize your vehicle effortlessly by listing it on NovaLeaf.
                         We take care of insurance, driver verification and secure payments — so you can earn passive income, stress-free.
                     </p>
-                    <button className="es-btn">List your car</button>
+                    <button className="es-btn" onClick={onNavigateCars}>List your car</button>
                 </div>
 
                 <div className="es-image-container">
@@ -40,4 +40,4 @@ export default function EarnSection() {
             </div>
         </section>
     );
-}
+}

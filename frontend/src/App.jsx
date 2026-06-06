@@ -7,7 +7,9 @@ import EarnSection from './components/ui/EarnSection';
 import ReviewsSection from './components/ui/ReviewsSection';
 import FooterSection from './components/ui/FooterSection';
 import SearchBar from './components/ui/SearchBar';
-import CarsList from './components/cars/CarsList';
+import CarsPage from './pages/CarsPage';
+import CarDetailsPage from './pages/CarDetailsPage';
+import DashboardPage from './pages/DashboardPage';
 import LoginModal from './components/ui/LoginModal';
 import RegisterModal from './components/ui/RegisterModal';
 
@@ -17,6 +19,9 @@ function App() {
   const [textReveal, setTextReveal] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
+  const [view, setView] = useState('home'); // 'home' | 'cars' | 'car-details' | 'dashboard'
+  const [searchCriteria, setSearchCriteria] = useState(null);
+  const [selectedCar, setSelectedCar] = useState(null);
 
   useEffect(() => {
     setTextReveal(true);
@@ -59,9 +64,9 @@ function App() {
             </a>
           </div>
           <ul className="nav-links">
-            <li><a href="#" className="active">Home</a></li>
-            <li><a href="#">Browse Cars</a></li>
-            <li><a href="#">Earn With Us</a></li>
+            <li><a href="#" onClick={(e) => { e.preventDefault(); setView('home'); }} className={view === 'home' ? 'active' : ''}>Home</a></li>
+            <li><a href="#" onClick={(e) => { e.preventDefault(); setView('cars'); setSearchCriteria(null); }} className={view === 'cars' ? 'active' : ''}>Cars</a></li>
+            <li><a href="#" onClick={(e) => { e.preventDefault(); if (token) { setView('dashboard'); } else { setShowLogin(true); } }} className={view === 'dashboard' ? 'active' : ''}>Dashboard</a></li>
             <li><a href="#why-choose-us">Why choose us</a></li>
             <li><a href="#reviews">Reviews</a></li>
           </ul>
@@ -74,8 +79,8 @@ function App() {
                 <button className="book-now-btn" onClick={handleLogout}>Logout</button>
               </>
             ) : (
-                <button className="book-now-btn" onClick={() => setShowLogin(true)}>Login</button>
-              )}
+              <button className="book-now-btn" onClick={() => setShowLogin(true)}>Login</button>
+            )}
           </div>
         </div>
       </nav>
@@ -102,57 +107,80 @@ function App() {
           />
         )}
 
-        {/* SECTION 1: Hero */}
-        <section className="hero-full-view d-flex align-items-center justify-content-center">
-          <div className={`text-center strict-fade ${textReveal ? 'visible' : ''} px-3`}>
-            <h1 className="hero-title mb-3">
-              Find, rent, and unleash extraordinary power
-            </h1>
-            <p className="hero-desc mb-5">
-              Choose from a curated collection of premium vehicles
-            </p>
+        {view === 'dashboard' ? (
+          <DashboardPage onBack={() => setView('home')} />
+        ) : view === 'cars' ? (
+          <CarsPage 
+            onBack={() => setView('home')} 
+            searchCriteria={searchCriteria} 
+            onCarClick={(car) => { setSelectedCar(car); setView('car-details'); }}
+          />
+        ) : view === 'car-details' ? (
+          <CarDetailsPage 
+            car={selectedCar} 
+            onBack={() => setView('cars')} 
+          />
+        ) : (
+          <>
+            {/* SECTION 1: Hero */}
+            <section className="hero-full-view d-flex align-items-center justify-content-center">
+              <div className={`text-center strict-fade ${textReveal ? 'visible' : ''} px-3`}>
+                <h1 className="hero-title mb-3">
+                  Find, rent, and unleash extraordinary power
+                </h1>
+                <p className="hero-desc mb-5">
+                  Choose from a curated collection of premium vehicles
+                </p>
 
-            {/* 2. Hna fin ghadi n-3aytou l-SearchBar.jsx j-dida */}
-            <SearchBar onOpenLogin={() => setShowLogin(true)} />
+                {/* 2. Hna fin ghadi n-3aytou l-SearchBar.jsx j-dida */}
+                <SearchBar 
+                  onOpenLogin={() => setShowLogin(true)} 
+                  onSearch={(criteria) => {
+                    setSearchCriteria(criteria);
+                    setView('cars');
+                  }}
+                />
 
-          </div>
-        </section>
+              </div>
+            </section>
 
-        {/* SECTION 2: Fleet Stats */}
-        <section className="catalog-section-demo" id="why-choose-us">
-          <div className="container py-5 text-center text-white">
-            <span className="text-uppercase tracking-wider text-muted small-title">
-              Experience Excellence
-            </span>
-            <h2 className="section-main-title mt-2 mb-5">
-              Our Fleet by the Numbers
-            </h2>
-            <div className="row g-4 justify-content-center stats-grid">
-              <div className="col-6 col-md-3">
-                <div className="stat-card">
-                  <h3>50+</h3>
-                  <p>PREMIUM VEHICLES</p>
+            {/* SECTION 2: Fleet Stats */}
+            <section className="catalog-section-demo" id="why-choose-us">
+              <div className="container py-5 text-center text-white">
+                <span className="text-uppercase tracking-wider text-muted small-title">
+                  Experience Excellence
+                </span>
+                <h2 className="section-main-title mt-2 mb-5">
+                  Our Fleet by the Numbers
+                </h2>
+                <div className="row g-4 justify-content-center stats-grid">
+                  <div className="col-6 col-md-3">
+                    <div className="stat-card">
+                      <h3>50+</h3>
+                      <p>PREMIUM VEHICLES</p>
+                    </div>
+                  </div>
+                  <div className="col-6 col-md-3">
+                    <div className="stat-card">
+                      <h3>100%</h3>
+                      <p>LUXURY & COMFORT</p>
+                    </div>
+                  </div>
+                  <div className="col-6 col-md-3">
+                    <div className="stat-card">
+                      <h3>24/7</h3>
+                      <p>VIP ASSISTANCE</p>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="col-6 col-md-3">
-                <div className="stat-card">
-                  <h3>100%</h3>
-                  <p>LUXURY & COMFORT</p>
-                </div>
-              </div>
-              <div className="col-6 col-md-3">
-                <div className="stat-card">
-                  <h3>24/7</h3>
-                  <p>VIP ASSISTANCE</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <EarnSection />
-        <ReviewsSection id="reviews" />
-        <FooterSection />
+            <EarnSection onNavigateCars={() => { setView('cars'); setSearchCriteria(null); }} />
+            <ReviewsSection id="reviews" />
+            <FooterSection />
+          </>
+        )}
 
 
 

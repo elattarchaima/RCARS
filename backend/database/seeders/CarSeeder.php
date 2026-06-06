@@ -2,53 +2,182 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class CarSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        \App\Models\Car::create([
-            'brand' => 'Volkswagen',
-            'model' => 'Golf 8',
-            'year' => 2024,
-            'price_per_day' => 500,
-            'fuel_type' => 'Diesel',
-            'transmission' => 'Automatic',
-            'description' => 'Tombila zwina bzzaf.',
-            'image_url' => null,
-            'status' => 'available'
-        ]);
-
-        // Add more luxury cars for testing
-        \App\Models\Car::create([
-            'brand' => 'BMW',
-            'model' => 'M5',
-            'year' => 2024,
-            'price_per_day' => 1500,
-            'fuel_type' => 'Petrol',
-            'transmission' => 'Automatic',
-            'description' => 'High-performance luxury sedan with incredible acceleration.',
-            'image_url' => null,
-            'status' => 'available'
-        ]);
-
-        \App\Models\Car::create([
-            'brand' => 'Mercedes-Benz',
-            'model' => 'C-Class',
-            'year' => 2024,
-            'price_per_day' => 1200,
-            'fuel_type' => 'Petrol',
-            'transmission' => 'Automatic',
-            'description' => 'Premium executive sedan with cutting-edge technology.',
-            'image_url' => null,
-            'status' => 'available'
+        DB::table('cars')->insert([
+            [
+                'brand'         => 'Porsche',
+                'model'         => '911 Carrera S',
+                'year'          => 2024,
+                'description'   => 'Iconic rear-engine sports car with 450 hp, launch control, and Sport Chrono package.',
+                'price_per_day' => 350.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80',
+                'location'      => 'Casablanca',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Mercedes-Benz',
+                'model'         => 'G 63 AMG',
+                'year'          => 2024,
+                'description'   => 'Legendary G-Wagon with 577 hp handcrafted AMG engine. Pure luxury off-road dominance.',
+                'price_per_day' => 420.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1563720223185-11003d516935?w=800&q=80',
+                'location'      => 'Marrakech',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'BMW',
+                'model'         => 'M5 Competition',
+                'year'          => 2023,
+                'description'   => '625 hp twin-turbo V8 super sedan. 0–100 km/h in 3.3 seconds with M xDrive AWD.',
+                'price_per_day' => 280.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
+                'location'      => 'Casablanca',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Tesla',
+                'model'         => 'Model S Plaid',
+                'year'          => 2024,
+                'description'   => '1020 hp tri-motor electric. 0–100 km/h in 2.1 seconds. 600 km range. Autopilot included.',
+                'price_per_day' => 260.00,
+                'fuel_type'     => 'Electric',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80',
+                'location'      => 'Agadir',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Range Rover',
+                'model'         => 'Autobiography',
+                'year'          => 2024,
+                'description'   => 'The pinnacle of luxury SUVs. Massaging seats, panoramic sunroof, and Meridian sound system.',
+                'price_per_day' => 380.00,
+                'fuel_type'     => 'Diesel',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80',
+                'location'      => 'Marrakech',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Ferrari',
+                'model'         => 'Roma',
+                'year'          => 2023,
+                'description'   => '620 hp Gran Turismo with a 3.9L twin-turbo V8. Elegant Italian design meets raw performance.',
+                'price_per_day' => 550.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800&q=80',
+                'location'      => 'Casablanca',
+                'status'        => 'rented',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Lamborghini',
+                'model'         => 'Huracán EVO',
+                'year'          => 2023,
+                'description'   => '640 hp naturally-aspirated V10. Ear-splitting exhaust, razor-sharp steering, pure theatre.',
+                'price_per_day' => 650.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80',
+                'location'      => 'Marrakech',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Audi',
+                'model'         => 'RS e-tron GT',
+                'year'          => 2024,
+                'description'   => '646 hp electric grand tourer. Porsche-derived platform, quattro AWD, Nürburgring-tuned chassis.',
+                'price_per_day' => 290.00,
+                'fuel_type'     => 'Electric',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80',
+                'location'      => 'Agadir',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Rolls-Royce',
+                'model'         => 'Ghost',
+                'year'          => 2023,
+                'description'   => 'The most whisper-quiet luxury sedan ever built. Starlight headliner, 563 hp, bespoke everything.',
+                'price_per_day' => 900.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1563642421748-5047b6585a4a?w=800&q=80',
+                'location'      => 'Casablanca',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Bentley',
+                'model'         => 'Continental GT',
+                'year'          => 2024,
+                'description'   => 'Hand-crafted grand tourer with 659 hp W12 engine. Diamond-quilted leather and diamond-cut alloys.',
+                'price_per_day' => 480.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&q=80',
+                'location'      => 'Marrakech',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Jeep',
+                'model'         => 'Wrangler Rubicon',
+                'year'          => 2024,
+                'description'   => 'Ultimate off-road icon. Solid axles, locking differentials, removable doors and top.',
+                'price_per_day' => 150.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Manual',
+                'image_url'     => 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80',
+                'location'      => 'Agadir',
+                'status'        => 'available',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
+            [
+                'brand'         => 'Porsche',
+                'model'         => 'Cayenne Turbo GT',
+                'year'          => 2023,
+                'description'   => '640 hp luxury SUV that lapped the Nürburgring faster than many supercars. Family and fun.',
+                'price_per_day' => 320.00,
+                'fuel_type'     => 'Gasoline',
+                'transmission'  => 'Automatic',
+                'image_url'     => 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80',
+                'location'      => 'Casablanca',
+                'status'        => 'rented',
+                'created_at'    => now(),
+                'updated_at'    => now(),
+            ],
         ]);
     }
 }

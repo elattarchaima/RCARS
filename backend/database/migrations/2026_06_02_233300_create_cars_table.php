@@ -23,6 +23,7 @@ return new class extends Migration
         $table->string('fuel_type');   // Diesel, Essence, etc.
         $table->string('transmission'); // Manuelle, Automatique
         $table->string('image_url')->nullable(); 
+        $table->string('location')->default('Agadir'); // Agadir, Marrakech, Casablanca
         $table->string('status')->default('available'); // Disponibilité
         $table->timestamps();
     });

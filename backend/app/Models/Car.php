@@ -10,6 +10,7 @@ class Car extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'brand',
         'model',
         'year',
@@ -18,6 +19,17 @@ class Car extends Model
         'transmission',
         'description',
         'image_url',
+        'location',
         'status'
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
 }

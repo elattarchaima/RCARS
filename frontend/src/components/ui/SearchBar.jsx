@@ -2,8 +2,8 @@ import React, { useState, useContext } from 'react';
 // Import AuthContext using the correct relative path
 import { AuthContext } from '../../context/AuthContext';
 
-// We receive 'onOpenLogin' as a prop from App.jsx
-function SearchBar({ onOpenLogin }) {
+// We receive 'onOpenLogin' and 'onSearch' as props from App.jsx
+function SearchBar({ onOpenLogin, onSearch }) {
     const { token } = useContext(AuthContext);
 
     const [formData, setFormData] = useState({
@@ -31,8 +31,9 @@ function SearchBar({ onOpenLogin }) {
         }
 
         // Proceed with search logic if logged in
-        console.log("Searching for:", formData);
-        alert(`Searching for cars in ${formData.location} from ${formData.pickupDate}`);
+        if (onSearch) {
+            onSearch(formData);
+        }
     };
 
     return (

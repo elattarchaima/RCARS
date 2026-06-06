@@ -1,253 +1,363 @@
-/* --- Register Modal Overlay & Container --- */
-.register-modal-backdrop {
+/* ================================================
+   REGISTER MODAL  ·  Senior-grade dark-luxury design
+   Accent: #c9a84c (gold)  |  BG: #0d0d10
+   ================================================ */
+
+/* ── Backdrop ── */
+.rm-backdrop {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(8px);
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 2000;
-    animation: modalBackdropFadeIn 0.3s ease-out;
+    z-index: 9999;
+    padding: 16px;
+    animation: rm-fade-in 0.2s ease;
 }
 
-@keyframes modalBackdropFadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+@keyframes rm-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
-.register-modal-container {
-    background-color: #0b0b0c;
-    border: 1px solid #222224;
-    border-radius: 16px;
-    padding: 60px;
-    width: 95%;
-    max-width: 560px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+/* ── Card ── */
+.rm-card {
     position: relative;
-    max-height: 90vh;
+    background: #0f0f13;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 44px 40px 36px;
+    width: 100%;
+    max-width: 390px;
+    box-shadow:
+        0 0 0 1px rgba(201, 168, 76, 0.08),
+        0 40px 80px rgba(0, 0, 0, 0.65),
+        0 8px 24px rgba(0, 0, 0, 0.45);
+    animation: rm-slide-up 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    max-height: 92vh;
     overflow-y: auto;
+    scrollbar-width: none;
 }
 
-/* Custom Scrollbar for container if content overflows */
-.register-modal-container::-webkit-scrollbar {
-    width: 6px;
-}
-.register-modal-container::-webkit-scrollbar-track {
-    background: transparent;
-}
-.register-modal-container::-webkit-scrollbar-thumb {
-    background: #222224;
-    border-radius: 3px;
+.rm-card::-webkit-scrollbar {
+    display: none;
 }
 
-@keyframes modalSlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes rm-slide-up {
+    from { opacity: 0; transform: translateY(24px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
 }
 
-/* --- Close Button --- */
-.register-modal-close {
+/* ── Close ── */
+.rm-close {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.5);
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.85);
     cursor: pointer;
-    padding: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
+    padding: 0;
     z-index: 10;
 }
 
-.register-modal-close:hover {
-    color: #ffffff;
-    transform: scale(1.1);
+.rm-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
+    transform: rotate(90deg);
 }
 
-.register-modal-close svg {
-    width: 20px;
-    height: 20px;
+.rm-close svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5;
 }
 
-/* --- Modal Header --- */
-.register-modal-header {
+/* ── Icon badge ── */
+.rm-icon-badge {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(201, 168, 76, 0.18), rgba(201, 168, 76, 0.06));
+    border: 1px solid rgba(201, 168, 76, 0.22);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #c9a84c;
+}
+
+.rm-icon-badge svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ── Header ── */
+.rm-header {
     text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
 }
 
-.register-modal-header h2 {
-    color: #ffffff;
-    font-size: 26px;
-    font-weight: 600;
-    margin-bottom: 8px;
+.rm-header h2 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
     letter-spacing: -0.5px;
+    margin: 0 0 6px;
 }
 
-.register-modal-header p {
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 14px;
+.rm-header p {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.38);
+    margin: 0;
 }
 
-/* --- Form Styling --- */
-.register-modal-form {
+/* ── Form ── */
+.rm-form {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.register-modal-form .form-group {
+/* ── Field ── */
+.rm-field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
 }
 
-.register-modal-form .form-group label {
-    color: rgba(255, 255, 255, 0.6);
+.rm-field label {
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 11px;
     font-weight: 600;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.40);
 }
 
-.register-modal-form .form-group input {
-    background-color: #16161a;
-    border: 1px solid #222224;
-    border-radius: 8px;
-    padding: 12px 16px;
-    color: #ffffff;
-    font-size: 14px;
-    transition: all 0.2s ease;
-    font-family: 'Inter', sans-serif;
-    outline: none;
+/* ── Input wrapper ── */
+.rm-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 
-.register-modal-form .form-group input::placeholder {
+.rm-input-icon {
+    position: absolute;
+    left: 14px;
     color: rgba(255, 255, 255, 0.25);
+    display: flex;
+    pointer-events: none;
+    transition: color 0.2s ease;
 }
 
-.register-modal-form .form-group input:focus {
-    border-color: rgba(255, 255, 255, 0.3);
-    background-color: #1a1a20;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+.rm-input-icon svg {
+    width: 16px;
+    height: 16px;
 }
 
-.register-modal-form .form-group input:disabled {
-    opacity: 0.5;
+.rm-input-wrap input {
+    width: 100%;
+    background: #16161c;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 13px 40px 13px 42px;
+    color: #fff;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.rm-input-wrap input::placeholder {
+    color: rgba(255, 255, 255, 0.18);
+}
+
+.rm-input-wrap input:focus {
+    border-color: rgba(201, 168, 76, 0.45);
+    background: #1a1a22;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.08);
+}
+
+.rm-input-wrap:focus-within .rm-input-icon {
+    color: rgba(201, 168, 76, 0.6);
+}
+
+.rm-input-wrap input:disabled {
+    opacity: 0.4;
     cursor: not-allowed;
 }
 
-/* --- Error Message --- */
-.register-error-message {
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+/* ── Eye toggle ── */
+.rm-eye-btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    transition: color 0.2s ease;
+    border-radius: 4px;
+}
+
+.rm-eye-btn:hover {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.rm-eye-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ── Error ── */
+.rm-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.25);
     color: #f87171;
     padding: 10px 14px;
     border-radius: 8px;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
-    text-align: center;
-    animation: errorShake 0.4s ease-in-out;
+    animation: rm-shake 0.3s ease-in-out;
 }
 
-@keyframes errorShake {
+.rm-error svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+@keyframes rm-shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
+    25%       { transform: translateX(-5px); }
+    75%       { transform: translateX(5px); }
 }
 
-/* --- Submit Button --- */
-.register-submit-btn {
-    background-color: #ffffff;
-    color: #000000;
+/* ── Submit ── */
+.rm-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 4px;
+    background: linear-gradient(135deg, #c9a84c 0%, #e2c06e 50%, #c9a84c 100%);
+    background-size: 200% 100%;
     border: none;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 14px;
-    border-radius: 8px;
+    border-radius: 10px;
+    color: #0b0b0c;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 10px;
+    transition: all 0.28s ease;
+    box-shadow: 0 4px 18px rgba(201, 168, 76, 0.25);
 }
 
-.register-submit-btn:hover:not(:disabled) {
-    background-color: #e5e7eb;
-    transform: translateY(-1px);
+.rm-submit:hover:not(:disabled) {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(201, 168, 76, 0.38);
 }
 
-.register-submit-btn:active:not(:disabled) {
+.rm-submit:active:not(:disabled) {
     transform: translateY(0);
 }
 
-.register-submit-btn:disabled {
+.rm-submit:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-/* --- Modal Footer --- */
-.register-modal-footer {
+.rm-submit svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.2s ease;
+}
+
+.rm-submit:hover:not(:disabled) svg {
+    transform: translateX(3px);
+}
+
+/* ── Spinner ── */
+.rm-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(11, 11, 12, 0.3);
+    border-top-color: #0b0b0c;
+    border-radius: 50%;
+    animation: rm-spin 0.65s linear infinite;
+}
+
+@keyframes rm-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Footer ── */
+.rm-footer {
     text-align: center;
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid #222224;
-}
-
-.register-modal-footer p {
-    color: rgba(255, 255, 255, 0.4);
+    margin: 22px 0 0;
+    font-family: 'Inter', system-ui, sans-serif;
     font-size: 13px;
-    margin: 0;
+    color: rgba(255, 255, 255, 0.32);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 20px;
 }
 
-.register-footer-link {
+.rm-switch {
     background: none;
     border: none;
-    color: #ffffff;
-    text-decoration: none;
+    color: #c9a84c;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
-    font-size: 13px;
     padding: 0;
-    margin-left: 5px;
-    font-family: 'Inter', sans-serif;
-}
-
-.register-footer-link:hover {
-    color: rgba(255, 255, 255, 0.75);
+    margin-left: 4px;
+    transition: color 0.2s ease;
     text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: rgba(201, 168, 76, 0.4);
 }
 
-/* --- Responsive Design --- */
-@media (max-width: 600px) {
-    .register-modal-container {
-        width: 95%;
-        padding: 30px 24px;
+.rm-switch:hover {
+    color: #e2c06e;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    .rm-card {
+        padding: 36px 24px 28px;
+        border-radius: 16px;
     }
 
-    .register-modal-header h2 {
-        font-size: 22px;
+    .rm-header h2 {
+        font-size: 20px;
     }
 
-    .register-modal-form .form-group input {
-        font-size: 16px; /* Prevents auto-zoom on mobile safari/chrome */
+    .rm-input-wrap input {
+        font-size: 16px;
     }
 }
