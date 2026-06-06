@@ -18,6 +18,7 @@ return new class extends Migration
         $table->string('brand');       // Marque (ex: Dacia)
         $table->string('model');       // Modèle (ex: Logan)
         $table->integer('year');        // Année
+        $table->text('description')->nullable();
         $table->decimal('price_per_day', 8, 2); // Prix/jour
         $table->string('fuel_type');   // Diesel, Essence, etc.
         $table->string('transmission'); // Manuelle, Automatique

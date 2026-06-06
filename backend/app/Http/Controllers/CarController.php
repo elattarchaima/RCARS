@@ -7,10 +7,10 @@ use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
-    public function index() {
-        return Car::all();
-    }
-
+    public function index()
+{
+    return response()->json(\App\Models\Car::all());
+}
     public function store(Request $request) {
         $fields = $request->validate([
             'brand' => 'required|string',

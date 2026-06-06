@@ -19,7 +19,16 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => [
+        'http://localhost:3000',       // React dev server
+        'http://127.0.0.1:3000',       // React dev server (local)
+        'http://localhost:5173',       // Vite dev server
+        'http://127.0.0.1:5173',       // Vite dev server (local)
+        'http://localhost:5174',       // Vite dev server 5174
+        'http://127.0.0.1:5174',       // Vite dev server 5174 (local)
+        'http://localhost',            // HTTP localhost
+        'http://127.0.0.1',            // HTTP localhost IP
+    ],
 
     'allowed_origins_patterns' => [],
 
@@ -29,6 +38,6 @@ return [
 
     'max_age' => 0,
 
-    'supports_credentials' => false,
+    'supports_credentials' => true,
 
 ];

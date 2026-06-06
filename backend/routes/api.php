@@ -1,33 +1,25 @@
-use App\Http\Controllers\AuthController;
+<?php
+
 use Illuminate\Support\Facades\Route;
-
-// Routes publiques
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
-
-// Routes protégées (il faut être connecté pour y accéder)
-Route::group(['middleware' => ['auth:sanctum']], function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-});
-
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CarController;
-
-
-Route::get('/cars', [CarController::class, 'index']);
-Route::get('/cars/{id}', [CarController::class, 'show']);
-
-
-Route::group(['middleware' => ['auth:sanctum']], function () {
-    Route::post('/cars', [CarController::class, 'store']);
-});
-
 use App\Http\Controllers\BookingController;
 
-Route::group(['middleware' => ['auth:sanctum']], function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::post('/cars', [CarController::class, 'store']); // Admin
-    
-    // Routes dial Bookings
-    Route::get('/bookings', [BookingController::class, 'index']);
-    Route::post('/bookings', [BookingController::class, 'store']);
+// 1. Test
+Route::get('test', function () {
+    return response()->json(['message' => 'API is working!']);
+});
+
+// 2. Public Routes
+Route::post('register', [AuthController::class, 'register']);
+Route::post('login', [AuthController::class, 'login']);
+Route::get('cars', [CarController::class, 'index']);
+Route::get('cars/{id}', [CarController::class, 'show']);
+
+// 3. Protected Routes
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::post('logout', [AuthController::class, 'logout']);
+    Route::post('cars', [CarController::class, 'store']);
+    Route::get('bookings', [BookingController::class, 'index']);
+    Route::post('bookings', [BookingController::class, 'store']);
 });

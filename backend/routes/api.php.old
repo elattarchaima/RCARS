@@ -1,0 +1,48 @@
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CarController;
+use App\Http\Controllers\BookingController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "api" middleware group. Make something great!
+|
+*/
+
+// Test endpoint
+Route::get('test', function () {
+    return response()->json(['message' => 'API is working!']);
+});
+
+// ============================================
+// PUBLIC ROUTES (No authentication required)
+// ============================================
+
+// Authentication routes
+Route::post('register', [AuthController::class, 'register']);
+Route::post('login', [AuthController::class, 'login']);
+
+// Public car browsing
+Route::get('cars', [CarController::class, 'index']);
+Route::get('cars/{id}', [CarController::class, 'show']);
+
+// ============================================
+// PROTECTED ROUTES (Requires auth:sanctum)
+// ============================================
+
+Route::middleware(['auth:sanctum'])->group(function () {
+    // Auth routes
+    Route::post('logout', [AuthController::class, 'logout']);
+
+    // Car management (Admin only)
+    Route::post('cars', [CarController::class, 'store']);
+
+    // Booking management
+    Route::get('bookings', [BookingController::class, 'index']);
+    Route::post('bookings', [BookingController::class, 'store']);
+});

@@ -13,15 +13,13 @@ class AuthController extends Controller
             'name' => 'required|string',
             'email' => 'required|string|unique:users,email',
             'password' => 'required|string|confirmed',
-            'phone' => 'nullable|string'
         ]);
 
         $user = User::create([
             'name' => $fields['name'],
             'email' => $fields['email'],
             'password' => Hash::make($fields['password']),
-            'phone' => $fields['phone'],
-            'role' => 'client' // Par défaut, tout le monde est client
+            'role' => 'client',
         ]);
 
         $token = $user->createToken('myapptoken')->plainTextToken;
@@ -44,7 +42,7 @@ class AuthController extends Controller
     // Vérifier le mot de passe
     if(!$user || !Hash::check($fields['password'], $user->password)) {
         return response([
-            'message' => 'Identifiants incorrects'
+            'message' => 'Invalid credentials. Please check your email and password.'
         ], 401);
     }
 

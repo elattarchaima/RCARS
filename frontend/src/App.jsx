@@ -1,17 +1,42 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
+import { AuthContext } from './context/AuthContext';
+import axios from 'axios';
 import './App.css';
 import FeaturedVehicles from './components/ui/FeaturedVehicles';
 import EarnSection from './components/ui/EarnSection';
 import ReviewsSection from './components/ui/ReviewsSection';
 import FooterSection from './components/ui/FooterSection';
+import SearchBar from './components/ui/SearchBar';
+import CarsList from './components/cars/CarsList';
+import LoginModal from './components/ui/LoginModal';
+import RegisterModal from './components/ui/RegisterModal';
 
 
 function App() {
+  const { user, token, logout } = useContext(AuthContext);
   const [textReveal, setTextReveal] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
 
   useEffect(() => {
     setTextReveal(true);
   }, []);
+
+  const handleLogout = async () => {
+    try {
+      if (token) {
+        await axios.post('http://127.0.0.1:8001/api/logout', {}, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+      }
+    } catch (error) {
+      console.error('Logout error:', error);
+    } finally {
+      logout();
+    }
+  };
 
   return (
     <div className="app-wrapper">
@@ -40,14 +65,42 @@ function App() {
             <li><a href="#why-choose-us">Why choose us</a></li>
             <li><a href="#reviews">Reviews</a></li>
           </ul>
-          <div className="nav-action">
-            <button className="book-now-btn">Book Now</button>
+          <div className="nav-action" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+            {token ? (
+              <>
+                <span className="user-welcome-text" style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.9rem', fontWeight: '500' }}>
+                  {user?.name}
+                </span>
+                <button className="book-now-btn" onClick={handleLogout}>Logout</button>
+              </>
+            ) : (
+                <button className="book-now-btn" onClick={() => setShowLogin(true)}>Login</button>
+              )}
           </div>
         </div>
       </nav>
 
       {/* 3. SCROLLABLE CONTENT */}
       <div className="scrollable-content-layer">
+        {showLogin && (
+          <LoginModal
+            onClose={() => setShowLogin(false)}
+            onOpenRegister={() => {
+              setShowLogin(false);
+              setShowRegister(true);
+            }}
+          />
+        )}
+
+        {showRegister && (
+          <RegisterModal
+            onClose={() => setShowRegister(false)}
+            onOpenLogin={() => {
+              setShowRegister(false);
+              setShowLogin(true);
+            }}
+          />
+        )}
 
         {/* SECTION 1: Hero */}
         <section className="hero-full-view d-flex align-items-center justify-content-center">
@@ -58,33 +111,10 @@ function App() {
             <p className="hero-desc mb-5">
               Choose from a curated collection of premium vehicles
             </p>
-            <div className="search-bar-container mx-auto">
-              <div className="search-field">
-                <label>Location</label>
-                <select defaultValue="">
-                  <option value="" disabled hidden>Select location</option>
-                  <option value="agadir">Agadir</option>
-                  <option value="marrakech">Marrakech</option>
-                  <option value="casablanca">Casablanca</option>
-                </select>
-              </div>
-              <div className="search-divider"></div>
-              <div className="search-field">
-                <label>Date & Time</label>
-                <input type="datetime-local" />
-              </div>
-              <div className="search-divider"></div>
-              <div className="search-field">
-                <label>Return</label>
-                <input type="datetime-local" />
-              </div>
-              <button className="search-find-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-search me-2" viewBox="0 0 16 16">
-                  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
-                </svg>
-                Find Cars
-              </button>
-            </div>
+
+            {/* 2. Hna fin ghadi n-3aytou l-SearchBar.jsx j-dida */}
+            <SearchBar onOpenLogin={() => setShowLogin(true)} />
+
           </div>
         </section>
 
@@ -120,10 +150,11 @@ function App() {
           </div>
         </section>
 
-        <FeaturedVehicles />
         <EarnSection />
         <ReviewsSection id="reviews" />
         <FooterSection />
+
+
 
       </div>
     </div>
