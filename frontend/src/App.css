@@ -69,11 +69,23 @@ body {
   font-weight: 900;
 }
 
+.logo-img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
 .logo-text {
   color: #ffffff;
-  font-weight: 800;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
   font-size: 1.3rem;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff 0%, #c0c0c0 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .nav-links {
@@ -227,7 +239,7 @@ body {
 .catalog-section-demo {
   min-height: 100vh;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.95) 20%);
-  padding-top: 100px;
+  padding-top: 60px;
 }
 
 .small-title {
@@ -423,7 +435,7 @@ body {
 
 .fv-section {
   background-color: #000000;
-  padding: 90px 0;
+  padding: 40px 0;
   width: 100%;
 }
 
@@ -435,7 +447,7 @@ body {
 
 .fv-header {
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 30px;
 }
 
 .fv-title {
@@ -719,7 +731,7 @@ body {
 
 .es-section {
   background-color: #000000;
-  padding: 60px 0 90px 0;
+  padding: 30px 0 40px 0;
   width: 100%;
   overflow: hidden;
 }
@@ -834,7 +846,7 @@ body {
 
 .rv-section {
   background-color: #000000;
-  padding: 90px 0;
+  padding: 40px 0;
   width: 100%;
 }
 
@@ -846,7 +858,7 @@ body {
 
 .rv-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 30px;
 }
 
 .rv-title {
@@ -955,14 +967,14 @@ body {
   background-color: #000000;
   color: #ffffff;
   width: 100%;
-  padding-top: 60px;
+  padding-top: 30px;
   border-top: 1px solid #111112;
 }
 
 /* Newsletter Styles */
 .ft-newsletter {
   text-align: center;
-  padding: 40px 20px 80px 20px;
+  padding: 20px 20px 40px 20px;
   max-width: 600px;
   margin: 0 auto;
 }
@@ -1056,10 +1068,18 @@ body {
 }
 
 .ft-logo-text {
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
   color: #ffffff;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ft-logo-img {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
 }
 
 .ft-brand-desc {

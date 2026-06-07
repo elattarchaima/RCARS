@@ -23,7 +23,7 @@ export default function EarnSection({ onNavigateCars }) {
                 <div className="es-content">
                     <h2 className="es-title">Do You Own a Luxury Car?</h2>
                     <p className="es-text">
-                        Monetize your vehicle effortlessly by listing it on NovaLeaf.
+                        Monetize your vehicle effortlessly by listing it on RCARS.
                         We take care of insurance, driver verification and secure payments — so you can earn passive income, stress-free.
                     </p>
                     <button className="es-btn" onClick={onNavigateCars}>List your car</button>

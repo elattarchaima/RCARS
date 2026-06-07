@@ -1,15 +1,18 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import axios from 'axios';
 import './DashboardPage.css';
 
 const API = 'http://127.0.0.1:8001/api';
+const POLL_INTERVAL = 30000; // 30 seconds live refresh
 
 const SIDEBAR_ITEMS = [
-    { id: 'overview',  icon: '📊', label: 'Dashboard' },
-    { id: 'add-car',   icon: '➕', label: 'Add Car' },
-    { id: 'my-cars',   icon: '🚗', label: 'Manage Cars' },
-    { id: 'bookings',  icon: '📋', label: 'Manage Bookings' },
+    { id: 'overview',  icon: <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" /></svg>, label: 'Dashboard' },
+    { id: 'add-car',   icon: <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>, label: 'Add Car' },
+    { id: 'my-cars',   icon: <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M7 17h10" /></svg>, label: 'Manage Cars' },
+    { id: 'bookings',  icon: <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><rect x="8" y="2" width="8" height="4" rx="1" ry="1" /><path d="M9 14h6" /><path d="M9 18h6" /><path d="M9 10h6" /></svg>, label: 'Manage Bookings' },
+    { id: 'my-rentals',icon: <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9l2 2 4-4" /></svg>, label: 'My Rentals' },
+    { id: 'profile',   icon: <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>, label: 'Profile' },
 ];
 
 export default function DashboardPage({ onBack }) {
@@ -18,7 +21,14 @@ export default function DashboardPage({ onBack }) {
     const [stats, setStats]     = useState(null);
     const [myCars, setMyCars]   = useState([]);
     const [bookings, setBookings] = useState([]);
+    const [myRentals, setMyRentals] = useState([]);
     const [loading, setLoading] = useState(true);
+
+    // Chat and notifications state
+    const [activeChatBooking, setActiveChatBooking] = useState(null);
+    const [chatMessages, setChatMessages] = useState([]);
+    const [chatInput, setChatInput] = useState('');
+    const [showNotifications, setShowNotifications] = useState(false);
 
     // Form state for Add Car
     const [carForm, setCarForm] = useState({
@@ -32,27 +42,51 @@ export default function DashboardPage({ onBack }) {
     // Edit state
     const [editingCar, setEditingCar] = useState(null);
 
-    const headers = { Authorization: `Bearer ${token}` };
+    // Profile photo state
+    const [avatarUrl, setAvatarUrl] = useState(() => {
+        return localStorage.getItem('rcars_avatar') || '';
+    });
+    const fileInputRef = React.useRef(null);
+
+    const headers = React.useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
+
+    // ── Auth guard: if no token, exit dashboard ──
+    useEffect(() => {
+        if (!token) {
+            onBack();
+        }
+    }, [token, onBack]);
 
     // ── Data fetching ──
-    const fetchAll = async () => {
-        setLoading(true);
+    const fetchAll = useCallback(async () => {
+        if (!token) return;
         try {
-            const [statsRes, carsRes, bookingsRes] = await Promise.all([
+            const [statsRes, carsRes, bookingsRes, rentalsRes] = await Promise.all([
                 axios.get(`${API}/dashboard/stats`, { headers }),
                 axios.get(`${API}/dashboard/my-cars`, { headers }),
+                axios.get(`${API}/dashboard/bookings`, { headers }),
                 axios.get(`${API}/bookings`, { headers }),
             ]);
             setStats(statsRes.data);
             setMyCars(carsRes.data);
             setBookings(bookingsRes.data);
+            setMyRentals(rentalsRes.data);
         } catch (err) {
             console.error('Dashboard fetch error:', err);
         }
         setLoading(false);
-    };
+    }, [token, headers]);
 
-    useEffect(() => { fetchAll(); }, []);
+    // Initial fetch + live polling every 30s
+    useEffect(() => {
+        if (!token) return;
+
+        setLoading(true);
+        fetchAll();
+
+        const interval = setInterval(fetchAll, POLL_INTERVAL);
+        return () => clearInterval(interval);
+    }, [token, fetchAll]);
 
     // ── Add Car ──
     const handleAddCar = async (e) => {
@@ -104,6 +138,51 @@ export default function DashboardPage({ onBack }) {
         }
     };
 
+    // ── Update Booking Status ──
+    const handleUpdateBookingStatus = async (bookingId, status) => {
+        try {
+            await axios.put(`${API}/bookings/${bookingId}/status`, { status }, { headers });
+            fetchAll();
+        } catch (err) {
+            alert(err.response?.data?.message || 'Failed to update booking status.');
+        }
+    };
+
+    // ── Fetch Chat Messages ──
+    const fetchChatMessages = useCallback(async (bookingId) => {
+        if (!token || !bookingId) return;
+        try {
+            const res = await axios.get(`${API}/bookings/${bookingId}/messages`, { headers });
+            setChatMessages(res.data);
+        } catch (err) {
+            console.error('Chat fetch error:', err);
+        }
+    }, [token, headers]);
+
+    // ── Send Chat Message ──
+    const sendChatMessage = async (e) => {
+        e.preventDefault();
+        if (!chatInput.trim() || !activeChatBooking) return;
+        const msgText = chatInput;
+        setChatInput('');
+        try {
+            const res = await axios.post(`${API}/bookings/${activeChatBooking.id}/messages`, { message: msgText }, { headers });
+            setChatMessages(prev => [...prev, res.data]);
+        } catch (err) {
+            alert('Failed to send message.');
+        }
+    };
+
+    // Poll chat messages when a chat panel is active
+    useEffect(() => {
+        if (!activeChatBooking) return;
+        fetchChatMessages(activeChatBooking.id);
+        const interval = setInterval(() => {
+            fetchChatMessages(activeChatBooking.id);
+        }, 5000);
+        return () => clearInterval(interval);
+    }, [activeChatBooking, fetchChatMessages]);
+
     // ── Start editing ──
     const startEdit = (car) => {
         setEditingCar(car);
@@ -117,12 +196,34 @@ export default function DashboardPage({ onBack }) {
         setSection('add-car');
     };
 
+    // ── Profile photo upload ──
+    const handleAvatarUpload = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+            alert('Image must be under 2MB.');
+            return;
+        }
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            const base64 = reader.result;
+            setAvatarUrl(base64);
+            localStorage.setItem('rcars_avatar', base64);
+        };
+        reader.readAsDataURL(file);
+    };
+
+    const handleRemoveAvatar = () => {
+        setAvatarUrl('');
+        localStorage.removeItem('rcars_avatar');
+    };
+
     // ── Stat cards data ──
     const statCards = stats ? [
-        { label: 'Total Cars',          value: stats.total_cars,         icon: '🚗', color: '#c9a84c' },
-        { label: 'Total Bookings',      value: stats.total_bookings,     icon: '📋', color: '#60a5fa' },
-        { label: 'Pending Bookings',    value: stats.pending_bookings,   icon: '⏳', color: '#fbbf24' },
-        { label: 'Confirmed Bookings',  value: stats.confirmed_bookings, icon: '✅', color: '#4ade80' },
+        { label: 'Total Cars',          value: stats.total_cars,         icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M7 17h10" /></svg>, color: '#c9a84c' },
+        { label: 'Total Bookings',      value: stats.total_bookings,     icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><rect x="8" y="2" width="8" height="4" rx="1" ry="1" /><path d="M9 14h6" /><path d="M9 18h6" /><path d="M9 10h6" /></svg>, color: '#60a5fa' },
+        { label: 'Pending Bookings',    value: stats.pending_bookings,   icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>, color: '#fbbf24' },
+        { label: 'Confirmed Bookings',  value: stats.confirmed_bookings, icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>, color: '#4ade80' },
     ] : [];
 
     // ─────────────────────────────
@@ -133,7 +234,7 @@ export default function DashboardPage({ onBack }) {
         <div className="db-overview">
             <div className="db-section-header">
                 <h2 className="db-section-title">Dashboard</h2>
-                <p className="db-section-sub">Monitor your fleet performance, bookings, and revenue.</p>
+                <p className="db-section-sub">Monitor your fleet performance, bookings, and revenue. <span className="db-live-dot">●</span> Live</p>
             </div>
 
             {/* Stat cards */}
@@ -153,7 +254,7 @@ export default function DashboardPage({ onBack }) {
             <div className="db-overview-grid">
                 <div className="db-card">
                     <h3 className="db-card-title">Recent Bookings</h3>
-                    <p className="db-card-sub">Latest customer bookings</p>
+                    <p className="db-card-sub">Latest customer bookings on your vehicles</p>
                     {stats?.recent_bookings?.length > 0 ? (
                         <ul className="db-booking-list">
                             {stats.recent_bookings.map(b => (
@@ -286,7 +387,9 @@ export default function DashboardPage({ onBack }) {
 
             {myCars.length === 0 ? (
                 <div className="db-empty-state">
-                    <span className="db-empty-icon">🚗</span>
+                    <span className="db-empty-icon">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M7 17h10" /></svg>
+                    </span>
                     <h3>No cars listed yet</h3>
                     <p>Start by adding your first luxury vehicle.</p>
                     <button className="db-btn-gold" onClick={() => setSection('add-car')}>+ Add Car</button>
@@ -312,7 +415,7 @@ export default function DashboardPage({ onBack }) {
                                             <div className="db-table-car-img">
                                                 {car.image_url
                                                     ? <img src={car.image_url} alt="" />
-                                                    : <span>🚗</span>
+                                                    : <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M7 17h10" /></svg>
                                                 }
                                             </div>
                                             <div>
@@ -331,8 +434,12 @@ export default function DashboardPage({ onBack }) {
                                     </td>
                                     <td>
                                         <div className="db-table-actions">
-                                            <button className="db-act-edit" onClick={() => startEdit(car)} title="Edit">✏️</button>
-                                            <button className="db-act-del" onClick={() => handleDeleteCar(car.id)} title="Delete">🗑️</button>
+                                            <button className="db-act-edit" onClick={() => startEdit(car)} title="Edit">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                                            </button>
+                                            <button className="db-act-del" onClick={() => handleDeleteCar(car.id)} title="Delete">
+                                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /></svg>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
@@ -348,12 +455,14 @@ export default function DashboardPage({ onBack }) {
         <div className="db-bookings">
             <div className="db-section-header">
                 <h2 className="db-section-title">Manage Bookings</h2>
-                <p className="db-section-sub">Track all reservations on your vehicles.</p>
+                <p className="db-section-sub">Track all reservations on your vehicles. <span className="db-live-dot">●</span> Live</p>
             </div>
 
             {bookings.length === 0 ? (
                 <div className="db-empty-state">
-                    <span className="db-empty-icon">📋</span>
+                    <span className="db-empty-icon">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><rect x="8" y="2" width="8" height="4" rx="1" ry="1" /><path d="M9 14h6" /><path d="M9 18h6" /><path d="M9 10h6" /></svg>
+                    </span>
                     <h3>No bookings yet</h3>
                     <p>Bookings will appear here once customers reserve your vehicles.</p>
                 </div>
@@ -363,10 +472,12 @@ export default function DashboardPage({ onBack }) {
                         <thead>
                             <tr>
                                 <th>Vehicle</th>
+                                <th>Renter</th>
                                 <th>Pickup</th>
                                 <th>Return</th>
                                 <th>Total</th>
                                 <th>Status</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -376,11 +487,47 @@ export default function DashboardPage({ onBack }) {
                                         <span className="db-table-brand">{b.car?.brand} </span>
                                         <span className="db-table-model">{b.car?.model}</span>
                                     </td>
+                                    <td>
+                                        <div className="db-renter-info">
+                                            <span className="db-renter-name">{b.user?.name || 'Unknown'}</span>
+                                            <span className="db-renter-email">{b.user?.email || ''}</span>
+                                        </div>
+                                    </td>
                                     <td>{b.pickup_date}</td>
                                     <td>{b.return_date}</td>
                                     <td className="db-table-price">${b.total_price}</td>
                                     <td>
                                         <span className={`db-badge db-badge-${b.status}`}>{b.status}</span>
+                                    </td>
+                                    <td>
+                                        {b.status === 'pending' ? (
+                                            <div className="db-booking-actions">
+                                                <button 
+                                                    className="db-btn-approve" 
+                                                    onClick={() => handleUpdateBookingStatus(b.id, 'confirmed')}
+                                                >
+                                                    Confirm
+                                                </button>
+                                                <button 
+                                                    className="db-btn-reject" 
+                                                    onClick={() => handleUpdateBookingStatus(b.id, 'rejected')}
+                                                >
+                                                    Reject
+                                                </button>
+                                            </div>
+                                        ) : b.status === 'confirmed' ? (
+                                            <button 
+                                                className="db-btn-gold" 
+                                                onClick={() => setActiveChatBooking(b)}
+                                                style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+                                            >
+                                                Chat with Renter
+                                            </button>
+                                        ) : (
+                                            <span style={{ color: 'rgba(255, 255, 255, 0.3)', fontSize: '0.85rem' }}>
+                                                No action required
+                                            </span>
+                                        )}
                                     </td>
                                 </tr>
                             ))}
@@ -391,9 +538,62 @@ export default function DashboardPage({ onBack }) {
         </div>
     );
 
+    const renderProfile = () => (
+        <div className="db-profile-section">
+            <div className="db-section-header">
+                <h2 className="db-section-title">Profile Settings</h2>
+                <p className="db-section-sub">Manage your profile photo and account details.</p>
+            </div>
+
+            <div className="db-profile-card">
+                <div className="db-profile-avatar-row">
+                    <div className="db-profile-avatar-preview">
+                        {avatarUrl
+                            ? <img src={avatarUrl} alt="avatar" />
+                            : <span className="db-profile-avatar-placeholder">{(user?.name || 'U').charAt(0).toUpperCase()}</span>
+                        }
+                    </div>
+                    <div className="db-profile-avatar-options">
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*"
+                            style={{ display: 'none' }}
+                            onChange={handleAvatarUpload}
+                        />
+                        <label className="db-avatar-upload-btn" onClick={() => fileInputRef.current?.click()}>
+                            Upload Photo
+                        </label>
+                        {avatarUrl && (
+                            <button className="db-avatar-cancel-btn" onClick={handleRemoveAvatar}>
+                                Remove Photo
+                            </button>
+                        )}
+                        <p className="db-avatar-hint">JPG, PNG or WebP. Max 2MB.</p>
+                    </div>
+                </div>
+
+                <div className="db-car-form">
+                    <div className="db-form-group db-form-full">
+                        <label>Name</label>
+                        <input type="text" value={user?.name || ''} disabled />
+                        <span className="db-field-hint">Name is managed through your account settings.</span>
+                    </div>
+                    <div className="db-form-group db-form-full">
+                        <label>Email</label>
+                        <input type="email" value={user?.email || ''} disabled />
+                        <span className="db-field-hint">Email is managed through your account settings.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+
     // ─────────────────────────────
     // MAIN RENDER
     // ─────────────────────────────
+    if (!token) return null; // Guard: don't render if logged out
+
     return (
         <div className="db-page">
             {/* Sidebar */}
@@ -402,7 +602,10 @@ export default function DashboardPage({ onBack }) {
                     {/* Avatar */}
                     <div className="db-avatar">
                         <div className="db-avatar-circle">
-                            {(user?.name || 'U').charAt(0).toUpperCase()}
+                            {avatarUrl
+                                ? <img src={avatarUrl} alt="avatar" />
+                                : (user?.name || 'U').charAt(0).toUpperCase()
+                            }
                         </div>
                         <div className="db-avatar-info">
                             <span className="db-avatar-name">{user?.name || 'User'}</span>
@@ -444,6 +647,7 @@ export default function DashboardPage({ onBack }) {
                         {section === 'add-car'  && renderAddCar()}
                         {section === 'my-cars'   && renderMyCars()}
                         {section === 'bookings'  && renderBookings()}
+                        {section === 'profile'   && renderProfile()}
                     </>
                 )}
             </main>

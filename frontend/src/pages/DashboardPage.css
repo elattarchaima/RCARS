@@ -50,6 +50,12 @@
     font-size: 18px;
     color: #0a0a0b;
     flex-shrink: 0;
+    overflow: hidden;
+}
+.db-avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 .db-avatar-info   { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .db-avatar-name   { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -476,6 +482,36 @@
 .db-act-del:hover  { background: rgba(239,68,68,0.12);  border-color: rgba(239,68,68,0.30); }
 
 /* ═══════════════════════════════════
+   LIVE INDICATOR
+   ═══════════════════════════════════ */
+.db-live-dot {
+    color: #4ade80;
+    font-size: 10px;
+    animation: db-live-blink 1.5s ease-in-out infinite;
+    margin-left: 6px;
+}
+@keyframes db-live-blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+}
+
+/* Renter info in bookings table */
+.db-renter-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.db-renter-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+.db-renter-email {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+}
+
+/* ═══════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════ */
 @media (max-width: 1024px) {
@@ -493,4 +529,183 @@
     .db-form-row,
     .db-form-row-3    { grid-template-columns: 1fr; }
     .db-section-title { font-size: 22px; }
+}
+
+/* SVG icons alignment and colors */
+.db-nav-icon svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: 0 auto;
+    transition: stroke 0.2s;
+}
+.db-nav-item:hover svg,
+.db-nav-active svg {
+    color: #c9a84c; /* Gold active color */
+}
+.db-stat-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+}
+.db-table-actions button svg {
+    display: inline-block;
+    vertical-align: middle;
+    color: inherit;
+}
+.db-empty-icon svg {
+    color: rgba(255, 255, 255, 0.15);
+}
+.db-table-car-img svg {
+    color: rgba(255, 255, 255, 0.25);
+    margin: 0 auto;
+    display: block;
+}
+
+/* ── Profile Settings ── */
+.db-profile-section {
+    max-width: 600px;
+}
+
+.db-profile-card {
+    background: #0f0f12;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 32px;
+    margin-top: 24px;
+}
+
+.db-profile-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.db-profile-avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c9a84c, #e2c06e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 800;
+    color: #0a0a0b;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid rgba(255, 255, 255, 0.08);
+}
+
+.db-profile-avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.db-profile-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.db-profile-avatar-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.db-avatar-upload-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #ffffff;
+    color: #000000;
+    font-weight: 600;
+    font-size: 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.db-avatar-upload-btn:hover {
+    background: #e5e5e5;
+}
+
+.db-avatar-cancel-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+    width: fit-content;
+}
+
+.db-avatar-cancel-btn:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.db-avatar-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin: 0;
+}
+
+.db-field-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+}
+
+/* ── Booking Action Buttons ── */
+.db-booking-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.db-btn-approve {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.db-btn-approve:hover {
+    background: #059669;
+}
+
+.db-btn-approve:active {
+    transform: scale(0.95);
+}
+
+.db-btn-reject {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.db-btn-reject:hover {
+    background: #dc2626;
+}
+
+.db-btn-reject:active {
+    transform: scale(0.95);
 }

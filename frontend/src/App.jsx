@@ -12,6 +12,7 @@ import CarDetailsPage from './pages/CarDetailsPage';
 import DashboardPage from './pages/DashboardPage';
 import LoginModal from './components/ui/LoginModal';
 import RegisterModal from './components/ui/RegisterModal';
+import LogoIntro from './components/ui/LogoIntro';
 
 
 function App() {
@@ -22,10 +23,25 @@ function App() {
   const [view, setView] = useState('home'); // 'home' | 'cars' | 'car-details' | 'dashboard'
   const [searchCriteria, setSearchCriteria] = useState(null);
   const [selectedCar, setSelectedCar] = useState(null);
+  const [introComplete, setIntroComplete] = useState(false);
 
   useEffect(() => {
+    if (introComplete) {
+      setTextReveal(true);
+    }
+  }, [introComplete]);
+
+  const handleIntroComplete = () => {
+    setIntroComplete(true);
     setTextReveal(true);
-  }, []);
+  };
+
+  // Auth-gate: if user logs out while on dashboard, go home
+  useEffect(() => {
+    if (!token && view === 'dashboard') {
+      setView('home');
+    }
+  }, [token]);
 
   const handleLogout = async () => {
     try {
@@ -40,50 +56,57 @@ function App() {
       console.error('Logout error:', error);
     } finally {
       logout();
+      setView('home');
     }
   };
 
   return (
     <div className="app-wrapper">
+      {!introComplete && <LogoIntro onComplete={handleIntroComplete} />}
 
-      {/* 1. BACKGROUND VIDEO: Stays fixed always */}
-      <div className="video-background-container">
-        <video autoPlay loop muted playsInline className="bg-video">
-          <source src="/hero-car.mp4" type="video/mp4" />
-        </video>
-        <div className="video-overlay-dark"></div>
-      </div>
-
-      {/* 2. FIXED NAVBAR */}
-      <nav className={`custom-navbar fixed-top strict-fade ${textReveal ? 'visible' : ''}`}>
-        <div className="nav-container px-4 px-md-5">
-          <div className="nav-logo">
-            <a href="/">
-              <span className="logo-icon">≫</span>
-              <span className="logo-text">NOVALEAF</span>
-            </a>
-          </div>
-          <ul className="nav-links">
-            <li><a href="#" onClick={(e) => { e.preventDefault(); setView('home'); }} className={view === 'home' ? 'active' : ''}>Home</a></li>
-            <li><a href="#" onClick={(e) => { e.preventDefault(); setView('cars'); setSearchCriteria(null); }} className={view === 'cars' ? 'active' : ''}>Cars</a></li>
-            <li><a href="#" onClick={(e) => { e.preventDefault(); if (token) { setView('dashboard'); } else { setShowLogin(true); } }} className={view === 'dashboard' ? 'active' : ''}>Dashboard</a></li>
-            <li><a href="#why-choose-us">Why choose us</a></li>
-            <li><a href="#reviews">Reviews</a></li>
-          </ul>
-          <div className="nav-action" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-            {token ? (
-              <>
-                <span className="user-welcome-text" style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.9rem', fontWeight: '500' }}>
-                  {user?.name}
-                </span>
-                <button className="book-now-btn" onClick={handleLogout}>Logout</button>
-              </>
-            ) : (
-              <button className="book-now-btn" onClick={() => setShowLogin(true)}>Login</button>
-            )}
-          </div>
+      {/* 1. BACKGROUND VIDEO: Hidden on dashboard */}
+      {view !== 'dashboard' && (
+        <div className="video-background-container">
+          <video autoPlay loop muted playsInline className="bg-video">
+            <source src="/hero-car.mp4" type="video/mp4" />
+          </video>
+          <div className="video-overlay-dark"></div>
         </div>
-      </nav>
+      )}
+
+
+      {/* 2. FIXED NAVBAR: Hidden on dashboard, login, or register modals */}
+      {view !== 'dashboard' && !showLogin && !showRegister && (
+        <nav className={`custom-navbar fixed-top strict-fade ${textReveal ? 'visible' : ''}`}>
+          <div className="nav-container px-4 px-md-5">
+            <div className="nav-logo">
+              <a href="/">
+                <img src="/logo.png" alt="RCARS" className="logo-img" onError={(e) => { e.target.style.display='none'; }} />
+                <span className="logo-text">RCARS</span>
+              </a>
+            </div>
+            <ul className="nav-links">
+              <li><a href="#" onClick={(e) => { e.preventDefault(); setView('home'); }} className={view === 'home' ? 'active' : ''}>Home</a></li>
+              <li><a href="#" onClick={(e) => { e.preventDefault(); setView('cars'); setSearchCriteria(null); }} className={view === 'cars' ? 'active' : ''}>Cars</a></li>
+              {token && <li><a href="#" onClick={(e) => { e.preventDefault(); setView('dashboard'); }} className={view === 'dashboard' ? 'active' : ''}>Dashboard</a></li>}
+              <li><a href="#why-choose-us">Why choose us</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+            </ul>
+            <div className="nav-action" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+              {token ? (
+                <>
+                  <span className="user-welcome-text" style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.9rem', fontWeight: '500' }}>
+                    {user?.name}
+                  </span>
+                  <button className="book-now-btn" onClick={handleLogout}>Logout</button>
+                </>
+              ) : (
+                <button className="book-now-btn" onClick={() => setShowLogin(true)}>Login</button>
+              )}
+            </div>
+          </div>
+        </nav>
+      )}
 
       {/* 3. SCROLLABLE CONTENT */}
       <div className="scrollable-content-layer">
@@ -119,6 +142,7 @@ function App() {
           <CarDetailsPage 
             car={selectedCar} 
             onBack={() => setView('cars')} 
+            onOpenLogin={() => setShowLogin(true)}
           />
         ) : (
           <>

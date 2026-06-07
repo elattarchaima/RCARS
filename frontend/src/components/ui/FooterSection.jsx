@@ -18,11 +18,9 @@ export default function FooterSection() {
                 <div className="ft-main-grid">
 
                     <div className="ft-brand-col">
-                        <div className="ft-logo">
-                            <svg className="ft-logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                <path d="m13 17 5-5-5-5M6 17l5-5-5-5" />
-                            </svg>
-                            <span className="ft-logo-text">NOVALEAF</span>
+                    <div className="ft-logo">
+                            <img src="/logo.png" alt="RCARS" className="ft-logo-img" onError={(e) => { e.target.style.display='none'; }} />
+                            <span className="ft-logo-text">RCARS</span>
                         </div>
                         <p className="ft-brand-desc">
                             Premium car rental service with a wide selection of luxury and everyday vehicles for all your driving needs.
@@ -69,14 +67,14 @@ export default function FooterSection() {
                             <li>1234 Luxury Drive</li>
                             <li>Agadir, Morocco</li>
                             <li>+212 567890</li>
-                            <li>info@novaleaf.com</li>
+                            <li>info@rcars.com</li>
                         </ul>
                     </div>
 
                 </div>
 
                 <div className="ft-bottom">
-                    <p className="ft-copy">&copy; 2026 NovaLeaf. All rights reserved.</p>
+                    <p className="ft-copy">&copy; 2026 RCars. All rights reserved.</p>
                     <div className="ft-bottom-links">
                         <a href="#">Privacy</a>
                         <a href="#">Terms</a>

@@ -19,15 +19,62 @@ const SkeletonCard = () => (
     </div>
 );
 
+const ZapIcon = () => (
+    <svg className="cp-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '1em', height: '1em', marginRight: '6px', display: 'inline-block', verticalAlign: 'middle' }}>
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+    </svg>
+);
+
+const FuelIcon = () => (
+    <svg className="cp-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '1em', height: '1em', marginRight: '6px', display: 'inline-block', verticalAlign: 'middle' }}>
+        <line x1="3" x2="15" y1="22" y2="22" />
+        <line x1="4" x2="14" y1="9" y2="9" />
+        <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" />
+        <path d="M14 13h2a3 3 0 0 1 3 3v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L20 6" />
+    </svg>
+);
+
+const GearIcon = () => (
+    <svg className="cp-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '1em', height: '1em', marginRight: '6px', display: 'inline-block', verticalAlign: 'middle' }}>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+    </svg>
+);
+
+const MapPinIcon = () => (
+    <svg className="cp-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '1em', height: '1em', marginRight: '6px', display: 'inline-block', verticalAlign: 'middle' }}>
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+    </svg>
+);
+
+const CalendarIcon = () => (
+    <svg className="cp-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ width: '1em', height: '1em', marginRight: '6px', display: 'inline-block', verticalAlign: 'middle' }}>
+        <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+        <line x1="16" x2="16" y1="2" y2="6" />
+        <line x1="8" x2="8" y1="2" y2="6" />
+        <line x1="3" x2="21" y1="10" y2="10" />
+    </svg>
+);
+
+const CarIcon = ({ className = 'cp-svg-icon', style = {} }) => (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={style}>
+        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+        <circle cx="7" cy="17" r="2" />
+        <circle cx="17" cy="17" r="2" />
+        <path d="M9 17h6" />
+        <path d="M5 12h14" />
+    </svg>
+);
+
 /* ── Single car card ── */
 const CarCard = ({ car, onClick }) => {
     const isAvailable = car.status === 'available';
 
     const fuelIcon = (type) => {
         const t = (type || '').toLowerCase();
-        if (t.includes('electric')) return '⚡';
-        if (t.includes('diesel')) return '🛢';
-        return '⛽';
+        if (t.includes('electric')) return <ZapIcon />;
+        return <FuelIcon />;
     };
 
     return (
@@ -67,11 +114,11 @@ const CarCard = ({ car, onClick }) => {
                 {/* Specs pills */}
                 <div className="cp-specs">
                     <span className="cp-spec-pill">
-                        <span>{fuelIcon(car.fuel_type)}</span>
+                        {fuelIcon(car.fuel_type)}
                         {car.fuel_type}
                     </span>
                     <span className="cp-spec-pill">
-                        <span>⚙</span>
+                        <GearIcon />
                         {car.transmission}
                     </span>
                 </div>
@@ -185,11 +232,11 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                     
                     {pickupDate && returnDate ? (
                         <div className="cp-search-summary-tag">
-                            <span className="cp-summary-item">📍 {search ? search.toUpperCase() : 'ALL LOCATIONS'}</span>
+                            <span className="cp-summary-item" style={{ display: 'inline-flex', alignItems: 'center' }}><MapPinIcon /> {search ? search.toUpperCase() : 'ALL LOCATIONS'}</span>
                             <span className="cp-summary-dot">•</span>
-                            <span className="cp-summary-item">📅 {formatDateTime(pickupDate)}</span>
+                            <span className="cp-summary-item" style={{ display: 'inline-flex', alignItems: 'center' }}><CalendarIcon /> {formatDateTime(pickupDate)}</span>
                             <span className="cp-summary-dot">to</span>
-                            <span className="cp-summary-item">📅 {formatDateTime(returnDate)}</span>
+                            <span className="cp-summary-item" style={{ display: 'inline-flex', alignItems: 'center' }}><CalendarIcon /> {formatDateTime(returnDate)}</span>
                         </div>
                     ) : (
                         <p className="cp-hero-sub">Browse our curated collection of premium vehicles</p>
@@ -278,7 +325,9 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                     </div>
                 ) : cars.length === 0 ? (
                     <div className="cp-empty">
-                        <div className="cp-empty-icon">🚗</div>
+                        <div className="cp-empty-icon" style={{ display: 'flex', justifyContent: 'center', marginBottom: '15px' }}>
+                            <CarIcon style={{ width: '48px', height: '48px', opacity: 0.6 }} />
+                        </div>
                         <h3>No cars found</h3>
                         <p>Try adjusting your search or filters</p>
                         {hasFilters && <button className="cp-retry-btn" onClick={clearAll}>Clear Filters</button>}
