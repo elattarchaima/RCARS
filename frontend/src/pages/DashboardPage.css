@@ -1,9 +1,7 @@
-/* ================================================
-   DASHBOARD PAGE · Dark Luxury Design System
-   ================================================ */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* ── Page shell: full-screen sidebar layout ── */
+
 .db-page {
     display: grid;
     grid-template-columns: 260px 1fr;
@@ -13,9 +11,7 @@
     font-family: 'Inter', system-ui, sans-serif;
 }
 
-/* ═══════════════════════════════════
-   SIDEBAR
-   ═══════════════════════════════════ */
+
 .db-sidebar {
     background: #0f0f12;
     border-right: 1px solid rgba(255,255,255,0.06);
@@ -29,7 +25,7 @@
     overflow-y: auto;
 }
 
-/* Avatar */
+
 .db-avatar {
     display: flex;
     align-items: center;
@@ -61,7 +57,7 @@
 .db-avatar-name   { font-size: 14px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .db-avatar-role   { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; text-transform: uppercase; }
 
-/* Nav items */
+
 .db-nav { display: flex; flex-direction: column; gap: 4px; }
 
 .db-nav-item {
@@ -102,7 +98,7 @@
 .db-nav-icon  { font-size: 17px; width: 22px; text-align: center; flex-shrink: 0; }
 .db-nav-label { flex: 1; }
 
-/* Back to Home */
+
 .db-back-home {
     display: flex;
     align-items: center;
@@ -122,16 +118,14 @@
 }
 .db-back-home:hover { border-color: rgba(201,168,76,0.3); color: #c9a84c; }
 
-/* ═══════════════════════════════════
-   MAIN CONTENT
-   ═══════════════════════════════════ */
+
 .db-main {
     padding: 44px 48px;
     overflow-y: auto;
     max-height: 100vh;
 }
 
-/* Loading */
+
 .db-loading {
     display: flex;
     flex-direction: column;
@@ -150,14 +144,12 @@
 }
 @keyframes db-spin { to { transform: rotate(360deg); } }
 
-/* Section header */
+
 .db-section-header { margin-bottom: 32px; }
 .db-section-title  { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 0 0 6px; color: #fff; }
 .db-section-sub    { font-size: 14px; color: rgba(255,255,255,0.38); margin: 0; font-weight: 400; }
 
-/* ═══════════════════════════════════
-   OVERVIEW — Stat Cards
-   ═══════════════════════════════════ */
+
 .db-stat-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -187,7 +179,7 @@
 .db-stat-label { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.40); letter-spacing: 0.3px; }
 .db-stat-value { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1; }
 
-/* Overview bottom grid */
+
 .db-overview-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
@@ -202,7 +194,7 @@
 .db-card-title { font-size: 17px; font-weight: 700; margin: 0 0 4px; color: #fff; }
 .db-card-sub   { font-size: 12px; color: rgba(255,255,255,0.32); margin: 0 0 24px; }
 
-/* Booking list */
+
 .db-booking-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
 .db-booking-item {
     display: flex;
@@ -223,7 +215,7 @@
 .db-booking-date { font-size: 11px; color: rgba(255,255,255,0.30); }
 .db-booking-price { font-size: 14px; font-weight: 700; color: #fff; margin-right: 12px; }
 
-/* Status badges */
+
 .db-booking-status, .db-badge {
     padding: 4px 12px;
     border-radius: 20px;
@@ -268,7 +260,7 @@
     border: 1px solid rgba(239,68,68,0.25);
 }
 
-/* Revenue card */
+
 .db-revenue-card  { display: flex; flex-direction: column; }
 .db-revenue-amount {
     display: flex;
@@ -279,7 +271,7 @@
 .db-revenue-dollar { font-size: 24px; font-weight: 700; color: #c9a84c; }
 .db-revenue-num    { font-size: 48px; font-weight: 800; color: #fff; letter-spacing: -2px; line-height: 1; }
 
-/* Empty state */
+
 .db-empty-text { font-size: 13px; color: rgba(255,255,255,0.30); margin: 0; }
 .db-empty-state {
     display: flex;
@@ -294,7 +286,7 @@
 .db-empty-state h3 { font-size: 20px; font-weight: 700; margin: 0; color: #fff; }
 .db-empty-state p  { font-size: 14px; color: rgba(255,255,255,0.38); margin: 0 0 20px; }
 
-/* Gold button */
+
 .db-btn-gold {
     padding: 12px 28px;
     background: linear-gradient(135deg, #c9a84c, #e2c06e);
@@ -310,9 +302,7 @@
 }
 .db-btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.35); }
 
-/* ═══════════════════════════════════
-   ADD CAR FORM
-   ═══════════════════════════════════ */
+
 .db-alert {
     padding: 14px 20px;
     border-radius: 12px;
@@ -409,9 +399,7 @@
 }
 .db-btn-cancel:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
 
-/* ═══════════════════════════════════
-   MANAGE CARS TABLE
-   ═══════════════════════════════════ */
+
 .db-car-table-wrap {
     background: #111116;
     border: 1px solid rgba(255,255,255,0.06);
@@ -443,7 +431,7 @@
 .db-car-table tbody tr { transition: background 0.15s; }
 .db-car-table tbody tr:hover { background: rgba(255,255,255,0.02); }
 
-/* Table car cell */
+
 .db-table-car {
     display: flex;
     align-items: center;
@@ -463,7 +451,7 @@
 .db-table-model { display: block; font-size: 12px; color: rgba(255,255,255,0.40); }
 .db-table-price { font-weight: 700; color: #c9a84c; }
 
-/* Table actions */
+
 .db-table-actions {
     display: flex;
     gap: 8px;
@@ -481,9 +469,7 @@
 .db-act-edit:hover { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.30); }
 .db-act-del:hover  { background: rgba(239,68,68,0.12);  border-color: rgba(239,68,68,0.30); }
 
-/* ═══════════════════════════════════
-   LIVE INDICATOR
-   ═══════════════════════════════════ */
+
 .db-live-dot {
     color: #4ade80;
     font-size: 10px;
@@ -495,7 +481,7 @@
     50%      { opacity: 0.3; }
 }
 
-/* Renter info in bookings table */
+
 .db-renter-info {
     display: flex;
     flex-direction: column;
@@ -511,9 +497,7 @@
     color: rgba(255,255,255,0.35);
 }
 
-/* ═══════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════ */
+
 @media (max-width: 1024px) {
     .db-page         { grid-template-columns: 1fr; }
     .db-sidebar      { position: fixed; left: -280px; z-index: 100; transition: left 0.3s; width: 260px; }
@@ -531,7 +515,7 @@
     .db-section-title { font-size: 22px; }
 }
 
-/* SVG icons alignment and colors */
+
 .db-nav-icon svg {
     display: block;
     width: 18px;
@@ -541,7 +525,7 @@
 }
 .db-nav-item:hover svg,
 .db-nav-active svg {
-    color: #c9a84c; /* Gold active color */
+    color: #c9a84c; 
 }
 .db-stat-icon svg {
     display: block;
@@ -563,7 +547,7 @@
     display: block;
 }
 
-/* ── Profile Settings ── */
+
 .db-profile-section {
     max-width: 600px;
 }
@@ -664,7 +648,7 @@
     margin-top: 4px;
 }
 
-/* ── Booking Action Buttons ── */
+
 .db-booking-actions {
     display: flex;
     gap: 8px;

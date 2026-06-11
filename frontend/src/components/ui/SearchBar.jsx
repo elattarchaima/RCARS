@@ -1,8 +1,6 @@
 import React, { useState, useContext } from 'react';
-// Import AuthContext using the correct relative path
 import { AuthContext } from '../../context/AuthContext';
 
-// We receive 'onOpenLogin' and 'onSearch' as props from App.jsx
 function SearchBar({ onOpenLogin, onSearch }) {
     const { token } = useContext(AuthContext);
 
@@ -23,14 +21,11 @@ function SearchBar({ onOpenLogin, onSearch }) {
     const handleSearch = (e) => {
         e.preventDefault();
 
-        // Check if the user is authenticated using the token
         if (!token) {
-            // Trigger the modal instead of navigating
             onOpenLogin();
             return;
         }
 
-        // Proceed with search logic if logged in
         if (onSearch) {
             onSearch(formData);
         }
@@ -38,7 +33,6 @@ function SearchBar({ onOpenLogin, onSearch }) {
 
     return (
         <div className="search-bar-container mx-auto">
-            {/* Field 1: Location */}
             <div className="search-field">
                 <label>Location</label>
                 <select name="location" value={formData.location} onChange={handleChange}>
@@ -51,7 +45,6 @@ function SearchBar({ onOpenLogin, onSearch }) {
 
             <div className="search-divider"></div>
 
-            {/* Field 2: Pickup Date */}
             <div className="search-field">
                 <label>Date & Time</label>
                 <input type="datetime-local" name="pickupDate" value={formData.pickupDate} onChange={handleChange} />
@@ -59,7 +52,6 @@ function SearchBar({ onOpenLogin, onSearch }) {
 
             <div className="search-divider"></div>
 
-            {/* Field 3: Return Date */}
             <div className="search-field">
                 <label>Return</label>
                 <input type="datetime-local" name="returnDate" value={formData.returnDate} onChange={handleChange} />

@@ -1,10 +1,7 @@
 import { createContext, useState } from 'react';
 
-// 1. Create the context
 export const AuthContext = createContext();
 
-// 2. This is the provider component
-// Khass t-koun 3ndek "export" hna bach t-9dri t-importiha f main.jsx
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(() => {
         const storedUser = localStorage.getItem('user');

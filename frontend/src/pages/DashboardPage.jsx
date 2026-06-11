@@ -4,7 +4,7 @@ import axios from 'axios';
 import './DashboardPage.css';
 
 const API = 'http://127.0.0.1:8001/api';
-const POLL_INTERVAL = 30000; // 30 seconds live refresh
+const POLL_INTERVAL = 30000;
 
 const SIDEBAR_ITEMS = [
     { id: 'overview',  icon: <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" /><rect x="14" y="3" width="7" height="5" /><rect x="14" y="12" width="7" height="9" /><rect x="3" y="16" width="7" height="5" /></svg>, label: 'Dashboard' },
@@ -24,13 +24,11 @@ export default function DashboardPage({ onBack }) {
     const [myRentals, setMyRentals] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // Chat and notifications state
     const [activeChatBooking, setActiveChatBooking] = useState(null);
     const [chatMessages, setChatMessages] = useState([]);
     const [chatInput, setChatInput] = useState('');
     const [showNotifications, setShowNotifications] = useState(false);
 
-    // Form state for Add Car
     const [carForm, setCarForm] = useState({
         brand: '', model: '', year: new Date().getFullYear(),
         price_per_day: '', fuel_type: 'Gasoline', transmission: 'Automatic',
@@ -39,10 +37,8 @@ export default function DashboardPage({ onBack }) {
     const [formMsg, setFormMsg] = useState(null);
     const [submitting, setSubmitting] = useState(false);
 
-    // Edit state
     const [editingCar, setEditingCar] = useState(null);
 
-    // Profile photo state
     const [avatarUrl, setAvatarUrl] = useState(() => {
         return localStorage.getItem('rcars_avatar') || '';
     });
@@ -50,14 +46,12 @@ export default function DashboardPage({ onBack }) {
 
     const headers = React.useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
-    // ── Auth guard: if no token, exit dashboard ──
     useEffect(() => {
         if (!token) {
             onBack();
         }
     }, [token, onBack]);
 
-    // ── Data fetching ──
     const fetchAll = useCallback(async () => {
         if (!token) return;
         try {
@@ -77,7 +71,6 @@ export default function DashboardPage({ onBack }) {
         setLoading(false);
     }, [token, headers]);
 
-    // Initial fetch + live polling every 30s
     useEffect(() => {
         if (!token) return;
 
@@ -88,7 +81,6 @@ export default function DashboardPage({ onBack }) {
         return () => clearInterval(interval);
     }, [token, fetchAll]);
 
-    // ── Add Car ──
     const handleAddCar = async (e) => {
         e.preventDefault();
         setSubmitting(true);
@@ -109,7 +101,6 @@ export default function DashboardPage({ onBack }) {
         setSubmitting(false);
     };
 
-    // ── Update Car ──
     const handleUpdateCar = async (e) => {
         e.preventDefault();
         setSubmitting(true);
@@ -127,7 +118,6 @@ export default function DashboardPage({ onBack }) {
         setSubmitting(false);
     };
 
-    // ── Delete Car ──
     const handleDeleteCar = async (id) => {
         if (!window.confirm('Are you sure you want to delete this car?')) return;
         try {
@@ -138,7 +128,6 @@ export default function DashboardPage({ onBack }) {
         }
     };
 
-    // ── Update Booking Status ──
     const handleUpdateBookingStatus = async (bookingId, status) => {
         try {
             await axios.put(`${API}/bookings/${bookingId}/status`, { status }, { headers });
@@ -148,7 +137,6 @@ export default function DashboardPage({ onBack }) {
         }
     };
 
-    // ── Fetch Chat Messages ──
     const fetchChatMessages = useCallback(async (bookingId) => {
         if (!token || !bookingId) return;
         try {
@@ -159,7 +147,6 @@ export default function DashboardPage({ onBack }) {
         }
     }, [token, headers]);
 
-    // ── Send Chat Message ──
     const sendChatMessage = async (e) => {
         e.preventDefault();
         if (!chatInput.trim() || !activeChatBooking) return;
@@ -173,7 +160,6 @@ export default function DashboardPage({ onBack }) {
         }
     };
 
-    // Poll chat messages when a chat panel is active
     useEffect(() => {
         if (!activeChatBooking) return;
         fetchChatMessages(activeChatBooking.id);
@@ -183,7 +169,6 @@ export default function DashboardPage({ onBack }) {
         return () => clearInterval(interval);
     }, [activeChatBooking, fetchChatMessages]);
 
-    // ── Start editing ──
     const startEdit = (car) => {
         setEditingCar(car);
         setCarForm({
@@ -196,7 +181,6 @@ export default function DashboardPage({ onBack }) {
         setSection('add-car');
     };
 
-    // ── Profile photo upload ──
     const handleAvatarUpload = (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -218,7 +202,6 @@ export default function DashboardPage({ onBack }) {
         localStorage.removeItem('rcars_avatar');
     };
 
-    // ── Stat cards data ──
     const statCards = stats ? [
         { label: 'Total Cars',          value: stats.total_cars,         icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2 11.2 2 11.6 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /><path d="M7 17h10" /></svg>, color: '#c9a84c' },
         { label: 'Total Bookings',      value: stats.total_bookings,     icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><rect x="8" y="2" width="8" height="4" rx="1" ry="1" /><path d="M9 14h6" /><path d="M9 18h6" /><path d="M9 10h6" /></svg>, color: '#60a5fa' },
@@ -226,9 +209,7 @@ export default function DashboardPage({ onBack }) {
         { label: 'Confirmed Bookings',  value: stats.confirmed_bookings, icon: <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>, color: '#4ade80' },
     ] : [];
 
-    // ─────────────────────────────
-    // RENDER SECTIONS
-    // ─────────────────────────────
+
 
     const renderOverview = () => (
         <div className="db-overview">
@@ -589,10 +570,7 @@ export default function DashboardPage({ onBack }) {
         </div>
     );
 
-    // ─────────────────────────────
-    // MAIN RENDER
-    // ─────────────────────────────
-    if (!token) return null; // Guard: don't render if logged out
+    if (!token) return null;
 
     return (
         <div className="db-page">

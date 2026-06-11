@@ -12,7 +12,7 @@ const glowColorMap = {
     green: { base: 120, spread: 200 },
     red: { base: 0, spread: 200 },
     orange: { base: 30, spread: 200 },
-    white: { base: 0, spread: 0 } // Perfect for your Luxury White theme
+    white: { base: 0, spread: 0 }
 };
 
 const GlowCard: React.FC<GlowCardProps> = ({
@@ -49,7 +49,6 @@ const GlowCard: React.FC<GlowCardProps> = ({
             } as React.CSSProperties}
             className={`relative group overflow-hidden rounded-2xl border border-white/5 bg-white/5 p-8 backdrop-blur-md transition-all duration-300 hover:border-white/20 ${className}`}
         >
-            {/* Spotlight Effect Overlay */}
             <div
                 className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 style={{
@@ -57,7 +56,6 @@ const GlowCard: React.FC<GlowCardProps> = ({
                 }}
             />
 
-            {/* Content Layer */}
             <div className="relative z-10 flex flex-column items-center text-center">
                 {children}
             </div>

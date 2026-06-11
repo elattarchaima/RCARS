@@ -36,7 +36,7 @@ class AuthController extends Controller
             'password' => 'required|string'
         ]);
 
-    // Vérifier l'email
+    
     $users = User::where('email', $fields['email'])->get();
 
     $authenticatedUser = null;
@@ -47,7 +47,7 @@ class AuthController extends Controller
         }
     }
 
-    // Vérifier le mot de passe
+    
     if(!$authenticatedUser) {
         return response([
             'message' => 'Invalid credentials. Please check your email and password.'

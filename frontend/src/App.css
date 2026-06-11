@@ -1,4 +1,4 @@
-/* --- Global Resets & Wrapper --- */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,16 +11,16 @@ body {
   overflow-x: hidden;
 }
 
-/* --- 1. Fixed Background Video Layout --- */
+
 .video-background-container {
   position: fixed;
-  /* Dynamic stay background on scroll */
+  
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
   z-index: -1;
-  /* Always behind everything */
+  
   overflow: hidden;
 }
 
@@ -39,7 +39,7 @@ body {
   background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.85) 100%);
 }
 
-/* --- 2. Floating Navbar --- */
+
 .custom-navbar {
   padding: 15px 0;
   background: rgba(0, 0, 0, 0.6);
@@ -124,17 +124,17 @@ body {
   cursor: pointer;
 }
 
-/* --- 3. Scrollable Layer Setup --- */
+
 .scrollable-content-layer {
   position: relative;
   width: 100%;
   z-index: 2;
 }
 
-/* Section 1: Hero Centered Content */
+
 .hero-full-view {
   height: 100vh;
-  /* Perfectly takes full first view screen */
+  
   width: 100%;
   display: flex;
   align-items: center;
@@ -142,37 +142,37 @@ body {
 }
 
 .hero-title {
-  /* Reduced font size to ensure the title fits elegantly on one line */
+  
   font-size: 2.8rem;
 
-  /* Switched to a medium weight for a more premium, high-end luxury look */
+  
   font-weight: 500;
 
-  /* Added subtle spacing between letters for better readability */
+  
   letter-spacing: 0.5px;
   color: #ffffff;
   line-height: 1.2;
 
-  /* Prevents text from touching the screen edges on smaller viewports */
+  
   max-width: 90% !important;
   margin: 0 auto;
 }
 
 .hero-desc {
-  /* Adjusted description size to perfectly match the premium spacing */
+  
   font-size: 1rem;
   font-weight: 400;
 
-  /* Applied a soft white color opacity for a clean cinematic contrast */
+  
   color: rgba(255, 255, 255, 0.7);
   max-width: 600px;
 
-  /* Created balanced margins to separate the description from the search pill below */
+  
   margin: 15px auto 45px auto;
   letter-spacing: 0.2px;
 }
 
-/* --- Search Bar Pill --- */
+
 .search-bar-container {
   display: flex;
   align-items: center;
@@ -235,7 +235,7 @@ body {
   cursor: pointer;
 }
 
-/* Section 2: Catalog Area on Scroll (Cinematic Specs) */
+
 .catalog-section-demo {
   min-height: 100vh;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.95) 20%);
@@ -274,7 +274,7 @@ body {
   margin-bottom: 0;
 }
 
-/* --- Strict Fades --- */
+
 .strict-fade {
   opacity: 0;
   transform: translateY(20px);
@@ -286,27 +286,25 @@ body {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   Fleet Highlights - Card Interaction & Border Animations
-   ========================================================================== */
+
 
 .stat-card {
-  /* Position relative is mandatory to hold the animated absolute layers inside */
+  
   position: relative;
   background: rgba(255, 255, 255, 0.02);
 
-  /* Initial very soft white border */
+  
   border: 1px solid rgba(255, 255, 255, 0.05);
   padding: 35px 20px;
   border-radius: 8px;
   backdrop-filter: blur(10px);
 
-  /* Smooth transition for background, border, and shadows */
+  
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
   overflow: hidden;
 }
 
-/* Subtle glow layer behind the card on hover */
+
 .stat-card::before {
   content: '';
   position: absolute;
@@ -316,7 +314,7 @@ body {
   height: 100%;
   border-radius: 8px;
 
-  /* Luxury subtle gradient glow using soft grey and pure white */
+  
   background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.08) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -327,19 +325,19 @@ body {
 .stat-card:hover {
   transform: translateY(-5px);
 
-  /* Glowing dynamic border color shift */
+  
   border-color: rgba(255, 255, 255, 0.25);
 
-  /* Luxurious high-end dark shadow with a tiny white center reflection */
+  
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 255, 255, 0.03);
 }
 
-/* Make sure hover effect triggers the opacity of the sub-layer glow */
+
 .stat-card:hover::before {
   opacity: 1;
 }
 
-/* Keeping text contents structured above the animation layers */
+
 .stat-card h3,
 .stat-card p {
   position: relative;
@@ -352,7 +350,7 @@ body {
   color: #ffffff;
   margin-bottom: 5px;
 
-  /* Added a micro-scale shift for numbers on hover */
+  
   transition: transform 0.3s ease;
 }
 
@@ -369,7 +367,7 @@ body {
 }
 
 
-/* ── 9. Responsive: shrink grid on smaller screens ── */
+
 @media (max-width: 960px) {
   .cg-grid {
     width: 96vw;
@@ -386,7 +384,7 @@ body {
 }
 
 
-/* Custom Grid Positioning mapping image_8792a9.png */
+
 .item-top {
   grid-column: 1 / 4;
   grid-row: 2 / 7;
@@ -421,14 +419,14 @@ body {
 html,
 body {
   overflow-x: hidden;
-  /* DO NOT set overflow-y: hidden — that kills all page scrolling */
+  
   overflow-y: auto;
   height: auto;
-  /* Never 100vh on body — lets page grow tall */
+  
 }
 
 .app-wrapper {
-  /* Must NOT have overflow:hidden — it would trap scroll inside */
+  
   position: relative;
   min-height: 100vh;
 }
@@ -725,9 +723,7 @@ body {
   }
 }
 
-/* ==========================================================================
-   Earn Section (CTA) - Dark Premium Gradient
-   ========================================================================= */
+
 
 .es-section {
   background-color: #000000;
@@ -798,7 +794,7 @@ body {
   transform: scale(1.03);
 }
 
-/* CAR IMAGE OFFSET EFFECT */
+
 .es-image-container {
   position: absolute;
   right: 0;
@@ -818,7 +814,7 @@ body {
   filter: contrast(1.1) brightness(0.9);
 }
 
-/* Responsive constraints */
+
 @media (max-width: 868px) {
   .es-container {
     flex-direction: column;
@@ -959,9 +955,7 @@ body {
   }
 }
 
-/* ==========================================================================
-   Footer & Newsletter Section
-   ========================================================================= */
+
 
 .ft-footer {
   background-color: #000000;
@@ -971,7 +965,7 @@ body {
   border-top: 1px solid #111112;
 }
 
-/* Newsletter Styles */
+
 .ft-newsletter {
   text-align: center;
   padding: 20px 20px 40px 20px;
@@ -1033,7 +1027,7 @@ body {
   background-color: #e5e7eb;
 }
 
-/* Footer Container Grid */
+
 .ft-container {
   max-width: 1024px;
   margin: 0 auto;
@@ -1048,7 +1042,7 @@ body {
   border-bottom: 1px solid #16161a;
 }
 
-/* Brand Column with Logo */
+
 .ft-brand-col {
   display: flex;
   flex-direction: column;
@@ -1109,7 +1103,7 @@ body {
   height: 18px;
 }
 
-/* Navigation Columns */
+
 .ft-col-title {
   font-size: 0.8rem;
   font-weight: 700;
@@ -1144,7 +1138,7 @@ body {
   line-height: 1.5;
 }
 
-/* Bottom Bar */
+
 .ft-bottom {
   display: flex;
   justify-content: space-between;
@@ -1169,7 +1163,7 @@ body {
   color: #ffffff;
 }
 
-/* Responsive constraints */
+
 @media (max-width: 868px) {
   .ft-main-grid {
     grid-template-columns: 1fr 1fr;
@@ -1189,8 +1183,8 @@ body {
   }
 }
 
-/* --- Professional Dark Modal Styling --- */
-/* --- Professional Dark Luxury Modal --- */
+
+
 .login-modal-overlay {
   position: fixed;
   top: 0;

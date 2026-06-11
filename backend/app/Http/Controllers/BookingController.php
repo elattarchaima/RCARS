@@ -8,12 +8,12 @@ use Illuminate\Http\Request;
 
 class BookingController extends Controller
 {
-    // Bach l-user ichof l-réservations dialo bohedha
+    
     public function index() {
         return Booking::where('user_id', auth()->id())->with(['car.user'])->get();
     }
 
-    // Bookings on cars OWNED by the authenticated user (for dashboard)
+    
     public function ownerBookings() {
         $carIds = Car::where('user_id', auth()->id())->pluck('id');
 
@@ -23,7 +23,7 @@ class BookingController extends Controller
             ->get();
     }
 
-    // Bach i-ajouter réservation jdida
+    
     public function store(Request $request) {
         $fields = $request->validate([
             'car_id' => 'required|exists:cars,id',
@@ -41,13 +41,13 @@ class BookingController extends Controller
             'status' => 'pending'
         ]);
 
-        // Update car status to rented
+        
         Car::where('id', $fields['car_id'])->update(['status' => 'rented']);
 
         return response($booking->load('car'), 201);
     }
 
-    // Confirm or reject a booking request
+    
     public function updateStatus(Request $request, $id) {
         $fields = $request->validate([
             'status' => 'required|string|in:confirmed,rejected,cancelled'
@@ -55,7 +55,7 @@ class BookingController extends Controller
 
         $booking = Booking::findOrFail($id);
         
-        // Check if the authenticated user is the owner of the car
+        
         $car = Car::findOrFail($booking->car_id);
         if ($car->user_id !== auth()->id()) {
             return response(['message' => 'Unauthorized'], 403);
@@ -63,7 +63,7 @@ class BookingController extends Controller
 
         $booking->update(['status' => $fields['status']]);
 
-        // If confirmed, make the car rented. If rejected/cancelled, make the car available again.
+        
         if ($fields['status'] === 'confirmed') {
             $car->update(['status' => 'rented']);
         } else {

@@ -1,9 +1,6 @@
-/* ================================================
-   LOGIN MODAL  ·  Senior-grade dark-luxury design
-   Accent: #c9a84c (gold)  |  BG: #0d0d10
-   ================================================ */
 
-/* ── Backdrop ── */
+
+
 .lm-backdrop {
     position: fixed;
     inset: 0;
@@ -23,7 +20,7 @@
     to   { opacity: 1; }
 }
 
-/* ── Card ── */
+
 .lm-card {
     position: relative;
     background: #0f0f13;
@@ -44,7 +41,7 @@
     to   { opacity: 1; transform: translateY(0)    scale(1);    }
 }
 
-/* ── Close ── */
+
 .lm-close {
     position: absolute;
     top: 14px;
@@ -77,7 +74,7 @@
     stroke-width: 2.5;
 }
 
-/* ── Icon badge ── */
+
 .lm-icon-badge {
     width: 52px;
     height: 52px;
@@ -96,7 +93,7 @@
     height: 24px;
 }
 
-/* ── Header ── */
+
 .lm-header {
     text-align: center;
     margin-bottom: 28px;
@@ -118,7 +115,7 @@
     margin: 0;
 }
 
-/* ── Divider ── */
+
 .lm-divider {
     width: 40px;
     height: 2px;
@@ -127,14 +124,14 @@
     margin: 14px auto 0;
 }
 
-/* ── Form ── */
+
 .lm-form {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-/* ── Field ── */
+
 .lm-field {
     display: flex;
     flex-direction: column;
@@ -150,7 +147,7 @@
     color: rgba(255, 255, 255, 0.40);
 }
 
-/* ── Input wrapper ── */
+
 .lm-input-wrap {
     position: relative;
     display: flex;
@@ -204,7 +201,7 @@
     cursor: not-allowed;
 }
 
-/* ── Eye toggle ── */
+
 .lm-eye-btn {
     position: absolute;
     right: 12px;
@@ -228,7 +225,7 @@
     height: 16px;
 }
 
-/* ── Error ── */
+
 .lm-error {
     display: flex;
     align-items: center;
@@ -255,7 +252,7 @@
     75%       { transform: translateX(5px); }
 }
 
-/* ── Submit ── */
+
 .lm-submit {
     display: flex;
     align-items: center;
@@ -303,7 +300,7 @@
     transform: translateX(3px);
 }
 
-/* ── Spinner ── */
+
 .lm-spinner {
     width: 18px;
     height: 18px;
@@ -317,7 +314,7 @@
     to { transform: rotate(360deg); }
 }
 
-/* ── Footer ── */
+
 .lm-footer {
     text-align: center;
     margin: 22px 0 0;
@@ -348,7 +345,7 @@
     color: #e2c06e;
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 480px) {
     .lm-card {
         padding: 36px 24px 28px;

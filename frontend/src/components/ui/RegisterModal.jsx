@@ -69,7 +69,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
         <div className="rm-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
             <div className="rm-card">
 
-                {/* Close */}
                 <button className="rm-close" onClick={onClose} aria-label="Close">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                         <line x1="18" y1="6" x2="6" y2="18"/>
@@ -77,7 +76,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
                     </svg>
                 </button>
 
-                {/* Icon badge */}
                 <div className="rm-icon-badge">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -85,13 +83,11 @@ function RegisterModal({ onClose, onOpenLogin }) {
                     </svg>
                 </div>
 
-                {/* Header */}
                 <div className="rm-header">
                     <h2>Create Account</h2>
                     <p>Join us for premium car rentals</p>
                 </div>
 
-                {/* Form */}
                 <form onSubmit={handleSubmit} className="rm-form" noValidate>
 
                     {error && (
@@ -101,7 +97,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
                         </div>
                     )}
 
-                    {/* Name */}
                     <div className="rm-field">
                         <label htmlFor="rm-name">Full Name</label>
                         <div className="rm-input-wrap">
@@ -125,7 +120,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
                         </div>
                     </div>
 
-                    {/* Email */}
                     <div className="rm-field">
                         <label htmlFor="rm-email">Email Address</label>
                         <div className="rm-input-wrap">
@@ -149,7 +143,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
                         </div>
                     </div>
 
-                    {/* Password */}
                     <div className="rm-field">
                         <label htmlFor="rm-password">Password</label>
                         <div className="rm-input-wrap">
@@ -176,7 +169,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
                         </div>
                     </div>
 
-                    {/* Confirm Password */}
                     <div className="rm-field">
                         <label htmlFor="rm-confirm">Confirm Password</label>
                         <div className="rm-input-wrap">
@@ -202,7 +194,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
                         </div>
                     </div>
 
-                    {/* Submit */}
                     <button type="submit" className="rm-submit" disabled={loading}>
                         {loading ? (
                             <span className="rm-spinner" />
@@ -218,7 +209,6 @@ function RegisterModal({ onClose, onOpenLogin }) {
                     </button>
                 </form>
 
-                {/* Footer */}
                 <p className="rm-footer">
                     Already have an account?{' '}
                     <button type="button" className="rm-switch" onClick={onOpenLogin}>

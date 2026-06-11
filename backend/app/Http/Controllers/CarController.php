@@ -13,7 +13,7 @@ class CarController extends Controller
         return response()->json(Car::all());
     }
 
-    // Get cars owned by the authenticated user
+    
     public function myCars()
     {
         $cars = Car::where('user_id', auth()->id())->orderBy('created_at', 'desc')->get();
@@ -75,7 +75,7 @@ class CarController extends Controller
         return Car::findOrFail($id);
     }
 
-    // Dashboard stats for the authenticated user
+    
     public function dashboardStats()
     {
         $userId = auth()->id();

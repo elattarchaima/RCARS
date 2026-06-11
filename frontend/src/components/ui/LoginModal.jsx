@@ -41,7 +41,6 @@ function LoginModal({ onClose, onOpenRegister }) {
         <div className="lm-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
             <div className="lm-card">
 
-                {/* Close */}
                 <button className="lm-close" onClick={onClose} aria-label="Close">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                         <line x1="18" y1="6" x2="6" y2="18" />
@@ -49,7 +48,6 @@ function LoginModal({ onClose, onOpenRegister }) {
                     </svg>
                 </button>
 
-                {/* Icon badge */}
                 <div className="lm-icon-badge">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -57,13 +55,11 @@ function LoginModal({ onClose, onOpenRegister }) {
                     </svg>
                 </div>
 
-                {/* Header */}
                 <div className="lm-header">
                     <h2>Welcome Back</h2>
                     <p>Sign in to continue booking</p>
                 </div>
 
-                {/* Form */}
                 <form onSubmit={handleSubmit} className="lm-form" noValidate>
 
                     {error && (
@@ -73,7 +69,6 @@ function LoginModal({ onClose, onOpenRegister }) {
                         </div>
                     )}
 
-                    {/* Email */}
                     <div className="lm-field">
                         <label htmlFor="lm-email">Email Address</label>
                         <div className="lm-input-wrap">
@@ -97,7 +92,6 @@ function LoginModal({ onClose, onOpenRegister }) {
                         </div>
                     </div>
 
-                    {/* Password */}
                     <div className="lm-field">
                         <label htmlFor="lm-password">Password</label>
                         <div className="lm-input-wrap">
@@ -141,7 +135,6 @@ function LoginModal({ onClose, onOpenRegister }) {
                         </div>
                     </div>
 
-                    {/* Submit */}
                     <button type="submit" className="lm-submit" disabled={loading}>
                         {loading ? (
                             <span className="lm-spinner" />
@@ -157,7 +150,6 @@ function LoginModal({ onClose, onOpenRegister }) {
                     </button>
                 </form>
 
-                {/* Footer */}
                 <p className="lm-footer">
                     Don't have an account?{' '}
                     <button type="button" className="lm-switch" onClick={onOpenRegister}>

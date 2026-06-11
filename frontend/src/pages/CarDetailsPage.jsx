@@ -101,7 +101,6 @@ export default function CarDetailsPage({ car, onBack, onOpenLogin }) {
     const todayStr = new Date().toISOString().split('T')[0];
 
     const handleBooking = async () => {
-        // If not logged in, show login modal
         if (!token) {
             if (onOpenLogin) onOpenLogin();
             return;

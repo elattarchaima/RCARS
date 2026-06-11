@@ -15,7 +15,7 @@ class MessageController extends Controller
         $car = Car::findOrFail($booking->car_id);
         $authId = auth()->id();
 
-        // Check if user is renter or owner
+        
         if ($booking->user_id !== $authId && $car->user_id !== $authId) {
             return response(['message' => 'Unauthorized'], 403);
         }
@@ -37,12 +37,12 @@ class MessageController extends Controller
         $car = Car::findOrFail($booking->car_id);
         $authId = auth()->id();
 
-        // Check if user is renter or owner
+        
         if ($booking->user_id !== $authId && $car->user_id !== $authId) {
             return response(['message' => 'Unauthorized'], 403);
         }
 
-        // Determine receiver
+        
         $receiverId = ($authId === $booking->user_id) ? $car->user_id : $booking->user_id;
 
         $message = Message::create([

@@ -8,7 +8,6 @@ export default function LogoIntro({ onComplete }) {
   const [phase, setPhase] = useState('in')
 
   useEffect(() => {
-    // 1.4s fade-in → 2s hold → fade-out
     const holdTimer = setTimeout(() => setPhase('hold'), 1400)
     const outTimer = setTimeout(() => setPhase('out'), 3400)
     const doneTimer = setTimeout(() => onComplete(), 4300)
@@ -30,7 +29,6 @@ export default function LogoIntro({ onComplete }) {
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
           style={{ backgroundColor: '#000000' }}
         >
-          {/* Radial white glow — bright light behind logo */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -42,7 +40,6 @@ export default function LogoIntro({ onComplete }) {
             }}
           />
 
-          {/* Logo mark — scale up & fade in */}
           <motion.div
             initial={{ opacity: 0, scale: 0.72 }}
             animate={
@@ -53,7 +50,6 @@ export default function LogoIntro({ onComplete }) {
             transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="relative w-48 h-48 mb-8"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
               alt="Novalear"
@@ -64,7 +60,6 @@ export default function LogoIntro({ onComplete }) {
               }}
             />
 
-            {/* Pulsing silver halo during hold */}
             {phase === 'hold' && (
               <motion.div
                 initial={{ opacity: 0 }}
@@ -79,7 +74,6 @@ export default function LogoIntro({ onComplete }) {
             )}
           </motion.div>
 
-          {/* Wordmark */}
           <motion.p
             initial={{ opacity: 0, letterSpacing: '0.65em' }}
             animate={{ opacity: 1, letterSpacing: '0.48em' }}
@@ -90,7 +84,6 @@ export default function LogoIntro({ onComplete }) {
             RCARS
           </motion.p>
 
-          {/* Silver rule */}
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -101,7 +94,6 @@ export default function LogoIntro({ onComplete }) {
             }}
           />
 
-          {/* Tagline */}
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

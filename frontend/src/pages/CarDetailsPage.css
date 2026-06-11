@@ -1,12 +1,9 @@
-/* ================================================
-   CAR DETAILS PAGE  ·  Dark Luxury Design System
-   Senior Frontend — production-grade layout
-   ================================================ */
 
-/* ── Google Font ── */
+
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* ── Page shell ── */
+
 .cd-page {
     min-height: 100vh;
     background: #0b0b0c;
@@ -15,7 +12,7 @@
     padding-bottom: 80px;
 }
 
-/* ── Not found ── */
+
 .cd-not-found {
     display: flex;
     flex-direction: column;
@@ -39,9 +36,7 @@
     cursor: pointer;
 }
 
-/* ═══════════════════════════════════════
-   BREADCRUMB BAR
-   ═══════════════════════════════════════ */
+
 .cd-breadcrumb-bar {
     position: sticky;
     top: 70px;
@@ -79,7 +74,7 @@
 .cd-back-btn:hover { color: #fff; transform: translateX(-3px); }
 .cd-back-btn svg   { width: 15px; height: 15px; flex-shrink: 0; }
 
-/* Status pill */
+
 .cd-status-pill {
     display: inline-flex;
     align-items: center;
@@ -112,9 +107,7 @@
     50%      { opacity: 0.35; }
 }
 
-/* ═══════════════════════════════════════
-   MAIN LAYOUT  (2-column)
-   ═══════════════════════════════════════ */
+
 .cd-layout {
     max-width: 1220px;
     margin: 0 auto;
@@ -125,16 +118,14 @@
     align-items: start;
 }
 
-/* ═══════════════════════════════════════
-   LEFT — INFO COLUMN
-   ═══════════════════════════════════════ */
+
 .cd-info-col {
     display: flex;
     flex-direction: column;
     gap: 0;
 }
 
-/* Hero image */
+
 .cd-hero-img-wrap {
     position: relative;
     width: 100%;
@@ -176,7 +167,7 @@
 .cd-img-placeholder svg { width: 64px; height: 64px; }
 .cd-img-placeholder p   { font-size: 13px; margin: 0; }
 
-/* Title block */
+
 .cd-title-block  { margin-bottom: 28px; }
 .cd-title-top {
     display: flex;
@@ -209,12 +200,12 @@
     font-weight: 500;
 }
 
-/* Price badge (left column, visible on mobile / tablet) */
+
 .cd-price-badge {
-    display: none;              /* hidden on desktop — shown in sidebar */
+    display: none;              
 }
 
-/* ── Specs row ── */
+
 .cd-specs-row {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -241,7 +232,7 @@
 .cd-spec-label { font-size: 10.5px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.38); }
 .cd-spec-value { font-size: 13.5px; font-weight: 700; color: #fff; }
 
-/* ── Description ── */
+
 .cd-desc-block  { margin-bottom: 40px; }
 .cd-section-title {
     font-size: 17px;
@@ -257,12 +248,10 @@
     margin: 0;
 }
 
-/* ═══════════════════════════════════════
-   RIGHT — BOOKING ASIDE
-   ═══════════════════════════════════════ */
+
 .cd-booking-aside {
     position: sticky;
-    top: 126px;          /* below fixed navbar + breadcrumb */
+    top: 126px;          
 }
 
 .cd-booking-card {
@@ -275,7 +264,7 @@
         0 0 0 1px rgba(255,255,255,0.03) inset;
 }
 
-/* Booking header */
+
 .cd-booking-header { margin-bottom: 20px; }
 .cd-booking-price-wrap {
     display: flex;
@@ -306,7 +295,7 @@
     margin-bottom: 20px;
 }
 
-/* Date row: two inputs side by side */
+
 .cd-date-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -344,7 +333,7 @@
     box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
 }
 
-/* Total row */
+
 .cd-total-row {
     display: flex;
     justify-content: space-between;
@@ -358,7 +347,7 @@
 .cd-total-label { font-size: 12.5px; color: rgba(255,255,255,0.50); font-weight: 500; }
 .cd-total-price { font-size: 16px; font-weight: 800; color: #c9a84c; }
 
-/* CTA Button */
+
 .cd-cta-btn {
     width: 100%;
     padding: 15px;
@@ -393,7 +382,7 @@
     margin: 0 0 20px;
 }
 
-/* Success */
+
 .cd-success-msg {
     width: 100%;
     padding: 15px;
@@ -407,7 +396,7 @@
     margin-bottom: 12px;
 }
 
-/* Error */
+
 .cd-error-msg {
     width: 100%;
     padding: 13px 16px;
@@ -422,7 +411,7 @@
     box-sizing: border-box;
 }
 
-/* Features list */
+
 .cd-features-list {
     list-style: none;
     margin: 0;
@@ -447,9 +436,7 @@
     flex-shrink: 0;
 }
 
-/* ═══════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════ */
+
 @media (max-width: 1024px) {
     .cd-layout {
         grid-template-columns: 1fr;
@@ -459,7 +446,7 @@
     .cd-booking-aside { position: static; }
     .cd-specs-row     { grid-template-columns: repeat(2, 1fr); }
 
-    /* show price badge on mobile since sidebar drops below */
+    
     .cd-price-badge {
         display: flex;
         align-items: baseline;

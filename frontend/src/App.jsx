@@ -20,7 +20,7 @@ function App() {
   const [textReveal, setTextReveal] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
-  const [view, setView] = useState('home'); // 'home' | 'cars' | 'car-details' | 'dashboard'
+  const [view, setView] = useState('home');
   const [searchCriteria, setSearchCriteria] = useState(null);
   const [selectedCar, setSelectedCar] = useState(null);
   const [introComplete, setIntroComplete] = useState(false);
@@ -36,7 +36,6 @@ function App() {
     setTextReveal(true);
   };
 
-  // Auth-gate: if user logs out while on dashboard, go home
   useEffect(() => {
     if (!token && view === 'dashboard') {
       setView('home');
@@ -64,7 +63,6 @@ function App() {
     <div className="app-wrapper">
       {!introComplete && <LogoIntro onComplete={handleIntroComplete} />}
 
-      {/* 1. BACKGROUND VIDEO: Hidden on dashboard */}
       {view !== 'dashboard' && (
         <div className="video-background-container">
           <video autoPlay loop muted playsInline className="bg-video">
@@ -75,7 +73,6 @@ function App() {
       )}
 
 
-      {/* 2. FIXED NAVBAR: Hidden on dashboard, login, or register modals */}
       {view !== 'dashboard' && !showLogin && !showRegister && (
         <nav className={`custom-navbar fixed-top strict-fade ${textReveal ? 'visible' : ''}`}>
           <div className="nav-container px-4 px-md-5">
@@ -108,7 +105,6 @@ function App() {
         </nav>
       )}
 
-      {/* 3. SCROLLABLE CONTENT */}
       <div className="scrollable-content-layer">
         {showLogin && (
           <LoginModal
@@ -146,7 +142,6 @@ function App() {
           />
         ) : (
           <>
-            {/* SECTION 1: Hero */}
             <section className="hero-full-view d-flex align-items-center justify-content-center">
               <div className={`text-center strict-fade ${textReveal ? 'visible' : ''} px-3`}>
                 <h1 className="hero-title mb-3">
@@ -156,7 +151,6 @@ function App() {
                   Choose from a curated collection of premium vehicles
                 </p>
 
-                {/* 2. Hna fin ghadi n-3aytou l-SearchBar.jsx j-dida */}
                 <SearchBar 
                   onOpenLogin={() => setShowLogin(true)} 
                   onSearch={(criteria) => {
@@ -168,7 +162,6 @@ function App() {
               </div>
             </section>
 
-            {/* SECTION 2: Fleet Stats */}
             <section className="catalog-section-demo" id="why-choose-us">
               <div className="container py-5 text-center text-white">
                 <span className="text-uppercase tracking-wider text-muted small-title">

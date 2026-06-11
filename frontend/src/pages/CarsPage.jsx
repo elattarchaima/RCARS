@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import './CarsPage.css';
 
-/* ── Skeleton card shown while loading ── */
 const SkeletonCard = () => (
     <div className="cp-car-card cp-skeleton">
         <div className="cp-skeleton-img" />
@@ -67,7 +66,6 @@ const CarIcon = ({ className = 'cp-svg-icon', style = {} }) => (
     </svg>
 );
 
-/* ── Single car card ── */
 const CarCard = ({ car, onClick }) => {
     const isAvailable = car.status === 'available';
 
@@ -79,7 +77,6 @@ const CarCard = ({ car, onClick }) => {
 
     return (
         <div className="cp-car-card" onClick={onClick}>
-            {/* Image */}
             <div className="cp-card-img-wrap">
                 {car.image_url ? (
                     <img src={car.image_url} alt={`${car.brand} ${car.model}`} className="cp-card-img" />
@@ -93,16 +90,13 @@ const CarCard = ({ car, onClick }) => {
                         </svg>
                     </div>
                 )}
-                {/* Status badge */}
                 <span className={`cp-status-badge ${isAvailable ? 'cp-available' : 'cp-unavailable'}`}>
                     <span className="cp-badge-dot" />
                     {isAvailable ? 'Available' : 'Rented'}
                 </span>
-                {/* Price overlay */}
                 <span className="cp-price-overlay">${car.price_per_day}/day</span>
             </div>
 
-            {/* Body */}
             <div className="cp-card-body">
                 <div className="cp-card-title-row">
                     <div>
@@ -111,7 +105,6 @@ const CarCard = ({ car, onClick }) => {
                     </div>
                 </div>
 
-                {/* Specs pills */}
                 <div className="cp-specs">
                     <span className="cp-spec-pill">
                         {fuelIcon(car.fuel_type)}
@@ -127,7 +120,6 @@ const CarCard = ({ car, onClick }) => {
                     <p className="cp-car-desc">{car.description}</p>
                 )}
 
-                {/* CTA */}
                 <button
                     className={`cp-book-btn ${!isAvailable ? 'cp-book-btn-disabled' : ''}`}
                     disabled={!isAvailable}
@@ -147,13 +139,11 @@ const CarCard = ({ car, onClick }) => {
     );
 };
 
-/* ── Main Page ── */
 function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
     const [cars, setCars] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     
-    // Set initial search value to the selected location, if any
     const [search, setSearch] = useState(searchCriteria?.location || '');
     const [pickupDate, setPickupDate] = useState(searchCriteria?.pickupDate || '');
     const [returnDate, setReturnDate] = useState(searchCriteria?.returnDate || '');
@@ -169,7 +159,6 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                 return_date: returnDate,
                 ...filters 
             };
-            // Remove empty params
             Object.keys(params).forEach(k => !params[k] && delete params[k]);
             const res = await axios.get('http://127.0.0.1:8001/api/cars', { params });
             setCars(res.data);
@@ -182,7 +171,7 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
     }, [search, pickupDate, returnDate, filters]);
 
     useEffect(() => {
-        const timer = setTimeout(fetchCars, 350); // debounce search
+        const timer = setTimeout(fetchCars, 350);
         return () => clearTimeout(timer);
     }, [fetchCars]);
 
@@ -217,7 +206,6 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
     return (
         <div className="cp-page">
 
-            {/* ── Hero banner ── */}
             <div className="cp-hero">
                 <div className="cp-hero-content">
                     <button className="cp-back-btn" onClick={onBack}>
@@ -245,9 +233,7 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                 <div className="cp-hero-glow" />
             </div>
 
-            {/* ── Search & Filters ── */}
             <div className="cp-controls">
-                {/* Search */}
                 <div className="cp-search-wrap">
                     <svg className="cp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                         <circle cx="11" cy="11" r="8"/>
@@ -269,9 +255,7 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                     )}
                 </div>
 
-                {/* Filter chips */}
                 <div className="cp-filter-chips">
-                    {/* Fuel */}
                     {['Gasoline', 'Diesel', 'Electric', 'Hybrid'].map(f => (
                         <button
                             key={f}
@@ -280,7 +264,6 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                         >{f}</button>
                     ))}
                     <div className="cp-chip-divider" />
-                    {/* Transmission */}
                     {['Manual', 'Automatic'].map(t => (
                         <button
                             key={t}
@@ -289,7 +272,6 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                         >{t}</button>
                     ))}
                     <div className="cp-chip-divider" />
-                    {/* Status */}
                     <button
                         className={`cp-chip ${filters.status === 'available' ? 'cp-chip-active cp-chip-green' : ''}`}
                         onClick={() => handleFilterChange('status', 'available')}
@@ -304,14 +286,12 @@ function CarsPage({ onBack, searchCriteria = null, onCarClick }) {
                 </div>
             </div>
 
-            {/* ── Results header ── */}
             <div className="cp-results-bar">
                 <span className="cp-results-count">
                     {loading ? 'Loading…' : `Showing ${cars.length} car${cars.length !== 1 ? 's' : ''}`}
                 </span>
             </div>
 
-            {/* ── Grid ── */}
             <div className="cp-grid-wrap">
                 {loading ? (
                     <div className="cp-grid">
